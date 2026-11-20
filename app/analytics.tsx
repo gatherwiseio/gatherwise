@@ -192,6 +192,26 @@ function storedAdParams(): Record<string, string> {
   }
 }
 
+// "Book a demo" links (Calendly). A click counts as an OpenAI
+// appointment_scheduled conversion ("Demo call click" in Ads Manager). The
+// booking itself happens on calendly.com, so this measures intent, not a
+// confirmed call.
+function isDemoLink(a: HTMLAnchorElement) {
+  try {
+    return new URL(a.href).hostname.endsWith("calendly.com");
+  } catch {
+    return false;
+  }
+}
+
+function onDemoClick(e: MouseEvent) {
+  const a = (e.target as Element | null)?.closest?.("a") as HTMLAnchorElement | null;
+  if (!a || !isDemoLink(a)) return;
+  if (window.oaiq) {
+    window.oaiq("measure", "appointment_scheduled", { type: "customer_action" });
+  }
+}
+
 function isSignupLink(a: HTMLAnchorElement) {
   try {
     const u = new URL(a.href);
@@ -257,7 +277,11 @@ export default function Analytics() {
     rememberAdParams();
     // Capture phase so the href is updated before the browser follows it.
     document.addEventListener("click", onSignupClick, true);
-    return () => document.removeEventListener("click", onSignupClick, true);
+    document.addEventListener("click", onDemoClick, true);
+    return () => {
+      document.removeEventListener("click", onSignupClick, true);
+      document.removeEventListener("click", onDemoClick, true);
+    };
   }, []);
 
   return null;

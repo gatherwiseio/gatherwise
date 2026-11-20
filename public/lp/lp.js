@@ -9,7 +9,8 @@
       and withdrawing consent reloads the page.
    2. Carries utm_* / fbclid / epik from the ad click through to the app signup link.
    3. Fires ViewContent on load and Lead on any "Start free trial" click (tagged with the page's concept),
-      on Meta and Pinterest; the trial click is also an OpenAI lead_created conversion.
+      on Meta and Pinterest; the trial click is also an OpenAI lead_created conversion and a
+      "Book a demo" click an OpenAI appointment_scheduled conversion.
    4. Shows the sticky mobile CTA once the hero CTA scrolls out of view. */
 (function () {
   var GA4_ID = 'G-NMZZR1RQSF';
@@ -151,7 +152,11 @@
     });
   });
   document.querySelectorAll('a[data-call]').forEach(function (a) {
-    a.addEventListener('click', function () { track('Contact', { content_name: concept }); });
+    a.addEventListener('click', function () {
+      track('Contact', { content_name: concept });
+      // "Book a demo" (Calendly) click = OpenAI appointment_scheduled ("Demo call click" in Ads Manager).
+      if (window.oaiq) oaiq('measure', 'appointment_scheduled', { type: 'customer_action' });
+    });
   });
 
   // Hero video: ship only the poster; swap in the YouTube player (privacy-enhanced domain,
