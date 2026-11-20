@@ -4,18 +4,19 @@
    1. Loads the shared cookie-consent script (public/consent/gw-consent.js) and starts each
       vendor only once consent allows it:
         analytics  -> GA4 (via gtag) and PostHog
-        marketing  -> Google Ads (via gtag), Meta Pixel and Pinterest tag
+        marketing  -> Google Ads (via gtag), Meta Pixel, Pinterest tag and OpenAI (ChatGPT Ads) pixel
       Opt-in regions wait for Accept, GPC keeps marketing off, Google runs in Consent Mode v2,
       and withdrawing consent reloads the page.
    2. Carries utm_* / fbclid / epik from the ad click through to the app signup link.
    3. Fires ViewContent on load and Lead on any "Start free trial" click (tagged with the page's concept),
-      on both Meta and Pinterest.
+      on Meta and Pinterest; the trial click is also an OpenAI lead_created conversion.
    4. Shows the sticky mobile CTA once the hero CTA scrolls out of view. */
 (function () {
   var GA4_ID = 'G-NMZZR1RQSF';
   var ADS_ID = 'AW-16809052619';
   var META_PIXEL_ID = '1140353341133768';
   var PINTEREST_TAG_ID = '2612464051590';
+  var OPENAI_PIXEL_ID = 'TZKbfsDyLsPzShjzm9jzcE'; // ChatGPT Ads > Conversions > "gatherwise.io pixel"
   var POSTHOG_KEY = 'phc_L4ZLdnUxdhDfrgkQZFOIo4HvGDzt79BwYamAlURKXOm';
   var POSTHOG_HOST = 'https://us.i.posthog.com';
   var concept = document.body.getAttribute('data-concept') || 'lp';
@@ -88,6 +89,16 @@
   }
   function pinTrack(name, params) { if (window.pintrk) pintrk('track', name, params); }
 
+  // OpenAI Measurement Pixel: picks up the oppref click ID from the ChatGPT ad URL.
+  var oaiLoaded = false;
+  function startOpenAI() {
+    if (oaiLoaded || !OPENAI_PIXEL_ID) return;
+    oaiLoaded = true;
+    (function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var js=d.createElement(s);js.async=true;js.src=u;
+    var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(js,f)})(window,document,'script','https://bzrcdn.openai.com/sdk/oaiq.min.js');
+    oaiq('init', { pixelId: OPENAI_PIXEL_ID });
+  }
+
   // Cookie consent (shows the site banner; same config as app/analytics.tsx)
   window.gwConsentConfig = window.gwConsentConfig || {
     mode: 'site', endpoint: location.origin + '/api/consent', policyUrl: '/cookies'
@@ -104,6 +115,7 @@
     if (s.analytics || s.marketing) startGoogle(s);
     if (s.marketing) startPixel();
     if (s.marketing) startPinterest();
+    if (s.marketing) startOpenAI();
     if (s.analytics) startPostHog();
   }
   function wireConsent() {
@@ -135,6 +147,7 @@
     a.addEventListener('click', function () {
       track('Lead', { content_name: concept, content_category: 'start_trial_click' });
       pinTrack('lead', { lead_type: 'start_trial_click', line_items: [{ product_name: concept }] });
+      if (window.oaiq) oaiq('measure', 'lead_created', { type: 'customer_action' });
     });
   });
   document.querySelectorAll('a[data-call]').forEach(function (a) {

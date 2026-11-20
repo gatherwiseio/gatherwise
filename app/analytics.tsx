@@ -9,14 +9,15 @@ import { useEffect } from "react";
 // visitor's choice allows it:
 //
 //   analytics  -> GA4 (via gtag) and PostHog
-//   marketing  -> Google Ads (via gtag), Meta Pixel and Pinterest tag
+//   marketing  -> Google Ads (via gtag), Meta Pixel, Pinterest tag and the
+//                 OpenAI (ChatGPT Ads) Measurement Pixel
 //
 // In the opt-in regime (EU/EEA/UK/CH/CA) nothing loads until the visitor
 // accepts. In the notice regime (US and elsewhere) the script reports consent
 // as soon as the notice is acknowledged, or treats a prior choice as given.
 // Global Privacy Control is handled inside the consent script: it keeps
-// marketing off, which here means no Google Ads config, no Meta Pixel and no
-// Pinterest tag.
+// marketing off, which here means no Google Ads config, no Meta Pixel, no
+// Pinterest tag and no OpenAI pixel.
 //
 // Google runs in Consent Mode v2: the gtag defaults are set to denied before
 // the library loads and updated from the consent state, so even once loaded
@@ -30,6 +31,8 @@ const GA4_ID = "G-NMZZR1RQSF";
 const ADS_ID = "AW-16809052619";
 const META_PIXEL_ID = "1140353341133768";
 const PINTEREST_TAG_ID = "2612464051590";
+// ChatGPT Ads (ads.openai.com) > Conversions > Data source "gatherwise.io pixel".
+const OPENAI_PIXEL_ID = "TZKbfsDyLsPzShjzm9jzcE";
 const POSTHOG_KEY = "phc_L4ZLdnUxdhDfrgkQZFOIo4HvGDzt79BwYamAlURKXOm";
 const POSTHOG_HOST = "https://us.i.posthog.com";
 
@@ -42,6 +45,7 @@ declare global {
     fbq?: ((...args: unknown[]) => void) & { queue?: unknown[]; loaded?: boolean };
     _fbq?: unknown;
     pintrk?: ((...args: unknown[]) => void) & { queue?: unknown[]; version?: string };
+    oaiq?: ((...args: unknown[]) => void) & { q?: unknown[] };
     posthog?: { init: (key: string, opts: Record<string, unknown>) => void; __loaded?: boolean };
   }
 }
@@ -67,6 +71,7 @@ function addInline(code: string, id: string) {
 let gtagReady = false;
 let metaLoaded = false;
 let pinterestLoaded = false;
+let openaiLoaded = false;
 let posthogLoaded = false;
 
 function consentModeValue(granted: boolean) {
@@ -119,6 +124,18 @@ function startPinterest() {
   );
 }
 
+// OpenAI Measurement Pixel (https://developers.openai.com/ads/measurement-pixel).
+// It reads the `oppref` click ID from the landing URL and keeps it in a
+// first-party __oppref cookie, so a later trial click can be credited to the ad.
+function startOpenAI() {
+  if (openaiLoaded) return;
+  openaiLoaded = true;
+  addInline(
+    `(function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var js=d.createElement(s);js.async=true;js.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(js,f)})(window,document,'script','https://bzrcdn.openai.com/sdk/oaiq.min.js');oaiq('init',{pixelId:'${OPENAI_PIXEL_ID}'});`,
+    "openai-pixel",
+  );
+}
+
 function startPostHog() {
   if (posthogLoaded) return;
   posthogLoaded = true;
@@ -145,6 +162,7 @@ function apply(s: ConsentState, previous: ConsentState) {
   if (s.analytics || s.marketing) startGoogle(s);
   if (s.marketing) startMeta();
   if (s.marketing) startPinterest();
+  if (s.marketing) startOpenAI();
   if (s.analytics) startPostHog();
 }
 
@@ -184,8 +202,9 @@ function isSignupLink(a: HTMLAnchorElement) {
 }
 
 // On any "Start free trial" link to the app: forward the ad params, and record
-// a Pinterest lead (the event Pinterest campaigns optimize for; /lp/ pages do
-// the same in lp.js). pintrk only exists once marketing consent allowed it.
+// a Pinterest lead (the event Pinterest campaigns optimize for) and an OpenAI
+// lead_created conversion (/lp/ pages do the same in lp.js). pintrk and oaiq
+// only exist once marketing consent allowed them.
 function onSignupClick(e: MouseEvent) {
   const a = (e.target as Element | null)?.closest?.("a") as HTMLAnchorElement | null;
   if (!a || !isSignupLink(a)) return;
@@ -201,6 +220,9 @@ function onSignupClick(e: MouseEvent) {
       lead_type: "start_trial_click",
       line_items: [{ product_name: window.location.pathname }],
     });
+  }
+  if (window.oaiq) {
+    window.oaiq("measure", "lead_created", { type: "customer_action" });
   }
 }
 

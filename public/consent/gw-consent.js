@@ -10,7 +10,7 @@
  *      line is the only place to change it: /api/consent reads it at build time via
  *      scripts/consent-version.mjs, and `npm test` fails on any mismatch.
  *   a  analytics granted (GA4, PostHog with persistence)
- *   m  marketing granted (Google Ads, Meta Pixel, Pinterest tag)
+ *   m  marketing granted (Google Ads, Meta Pixel, Pinterest tag, OpenAI pixel)
  *   r  regime the choice was made under: optin | notice
  *   t  unix seconds when the choice was made
  *
@@ -42,7 +42,7 @@
   "use strict";
   if (window.gwConsent && window.gwConsent.__loaded) return;
 
-  var VERSION = 2; // 2: added Pinterest tag (Nov 2026)
+  var VERSION = 3; // 2: added Pinterest tag (Nov 2026); 3: added OpenAI (ChatGPT Ads) pixel (Nov 2026)
   var COOKIE = "gw_consent";
   var REGION_COOKIE = "gw_region";
   var ACCEPT_DAYS = 365; // re-ask accepted users yearly
@@ -343,7 +343,7 @@
       prefs.appendChild(switchRow("Essential", "Sign-in, security and your settings. Always on.", null));
       prefs.appendChild(switchRow("Analytics", "How features are used, so we can improve them.", "analytics"));
       prefs.appendChild(switchRow("Advertising",
-        "Measures our ads on Google, Meta and Pinterest." + (gpc ? " Off by your browser's privacy signal." : ""),
+        "Measures our ads on Google, Meta, Pinterest and ChatGPT." + (gpc ? " Off by your browser's privacy signal." : ""),
         "marketing"));
       card.appendChild(prefs);
 

@@ -90,6 +90,12 @@ const ADVERTISING: Row[] = [
     purpose: "Measures whether a visit that started from a Pinterest ad led to a sign-up, and lets us show Gatherwise to people with similar interests.",
     expires: "1 year",
   },
+  {
+    name: "__oppref, __obref",
+    provider: "OpenAI (ChatGPT ads)",
+    purpose: "Measures whether a visit that started from an ad in ChatGPT led to a sign-up.",
+    expires: "30 days (__oppref), 1 year (__obref)",
+  },
 ];
 
 function Table({ rows }: { rows: Row[] }) {
@@ -245,6 +251,15 @@ export default function Page() {
                   Pinterest advertising.{" "}
                   <a href="https://policy.pinterest.com/en/cookies" rel="noopener" target="_blank">
                     Pinterest cookie policy
+                  </a>
+                </dd>
+              </div>
+              <div className={styles.def}>
+                <dt>OpenAI</dt>
+                <dd>
+                  Ads in ChatGPT.{" "}
+                  <a href="https://openai.com/policies/privacy-policy/" rel="noopener" target="_blank">
+                    OpenAI privacy policy
                   </a>
                 </dd>
               </div>
