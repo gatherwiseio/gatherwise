@@ -141,6 +141,12 @@ export const comparisonGroups: ComparisonGroup[] = [
         gatherwise: { kind: "yes" },
         timelineGenius: { kind: "no" },
       },
+      {
+        capability: "3D layouts",
+        detail: "View your floor plan in 3D",
+        gatherwise: { kind: "yes" },
+        timelineGenius: { kind: "no" },
+      },
     ],
   },
   {

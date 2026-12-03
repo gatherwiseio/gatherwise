@@ -166,6 +166,12 @@ export const comparisonGroups: ComparisonGroup[] = [
         aislePlanner: { kind: "yes" },
       },
       {
+        capability: "3D layouts",
+        detail: "View your floor plan in 3D",
+        gatherwise: { kind: "yes" },
+        aislePlanner: { kind: "no" },
+      },
+      {
         capability: "Moodboard",
         detail: "Visual inspiration board for a client",
         gatherwise: { kind: "yes" },
