@@ -1286,13 +1286,17 @@
 }
 
 /* ---- offerings snapshot grid --------------------------------------------- */
+/* Multi-column, not grid: the list reads top to bottom down each column, then
+   on to the next column, so adding an item pushes the rest down rather than
+   reshuffling every row. Same 190px minimum column width as before. */
 .gwv2 .gw-offer {
   list-style: none;
-  margin: clamp(28px, 3.5vw, 40px) 0 0;
+  /* -12px bottom cancels the last item's margin, so the space below the list
+     matches the old grid */
+  margin: clamp(28px, 3.5vw, 40px) 0 -12px;
   padding: 0;
-  display: grid;
-  gap: 12px 26px;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  column-width: 190px;
+  column-gap: 26px;
 }
 
 .gwv2 .gw-offer__item {
@@ -1301,6 +1305,8 @@
   gap: 10px;
   font-size: 15.5px;
   color: var(--gw-ink);
+  break-inside: avoid;
+  margin-bottom: 12px;
 }
 
 .gwv2 .gw-offer__item .gw-check {
@@ -1594,6 +1600,159 @@
   color: var(--gw-ink);
 }
 
+/* planner's business name in the byline links to their website */
+.gwv2 .gw-review__site {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--gw-ink-rgb) / 0.25);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.gwv2 .gw-review__site:hover {
+  color: var(--gw-gold);
+  text-decoration-color: currentColor;
+}
+
+/* Two links on one card (full review + photo gallery): one row, the divider
+   moves from the button to the row. Wraps to two lines on a narrow card. */
+.gwv2 .gw-review__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 32px;
+  width: 100%;
+  margin: 20px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid rgb(var(--gw-ink-rgb) / 0.12);
+}
+
+.gwv2 .gw-review__actions .gw-review__more {
+  margin: 0;
+  padding: 0;
+  width: auto;
+  border: 0;
+}
+
+/* ---- photo lightbox ------------------------------------------------------ */
+/* Full screen, one photo at a time; ReviewsCarousel.tsx moves between them. */
+.gwv2 .gw-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  /* see-through, so the page shows faintly behind the photos */
+  background: rgb(20 18 15 / 0.78);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--gw-parchment);
+}
+
+.gwv2 .gw-lightbox[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.gwv2 .gw-lightbox::backdrop {
+  background: transparent;
+}
+
+.gwv2 .gw-lightbox__title {
+  margin: 0;
+  padding: 20px 72px 0 20px;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: rgb(var(--gw-parchment-rgb) / 0.7);
+}
+
+.gwv2 .gw-lightbox__stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 14px clamp(16px, 7vw, 96px);
+}
+
+.gwv2 .gw-lightbox__slide {
+  display: none;
+  margin: 0;
+  max-height: 100%;
+}
+
+.gwv2 .gw-lightbox__slide.is-active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.gwv2 .gw-lightbox__slide img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 150px);
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.gwv2 .gw-lightbox__credit {
+  font-size: 13px;
+  color: rgb(var(--gw-parchment-rgb) / 0.75);
+}
+
+.gwv2 .gw-lightbox__count {
+  margin: 0;
+  padding: 0 0 18px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: rgb(var(--gw-parchment-rgb) / 0.6);
+}
+
+.gwv2 .gw-lightbox__nav,
+.gwv2 .gw-lightbox__close {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.12);
+  color: var(--gw-parchment);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.gwv2 .gw-lightbox__nav:hover,
+.gwv2 .gw-lightbox__close:hover {
+  background: rgb(255 255 255 / 0.24);
+}
+
+.gwv2 .gw-lightbox__close {
+  top: 12px;
+  right: 12px;
+}
+
+.gwv2 .gw-lightbox__nav {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.gwv2 .gw-lightbox__nav--prev {
+  left: clamp(8px, 2vw, 24px);
+}
+
+.gwv2 .gw-lightbox__nav--next {
+  right: clamp(8px, 2vw, 24px);
+}
+
 @media (max-width: 720px) {
   .gwv2 .gw-review {
     flex-direction: column;
@@ -1702,6 +1861,16 @@
   color: var(--gw-muted);
   margin: 0;
 }
+
+/* outline button at the end of a review (e.g. "See the wedding"): sits at its
+   natural width, a size down from the page's large ghost button */
+.gwv2 .gw-modal__cta {
+  justify-self: start;
+  margin: 10px 0 0;
+  padding: 12px 22px;
+  font-size: 14.5px;
+}
+
 
 /* show the matching panel */
 .gwv2 #ev-tab-checklists:checked ~ .ev-frame .ev-panel--checklists,

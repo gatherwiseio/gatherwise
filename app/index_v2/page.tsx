@@ -89,11 +89,11 @@ const PAGE_HTML = `
 <header data-nav="" style="position: sticky; top: 0; z-index: 50; background: var(--gw-cream); padding: 16px var(--gw-gutter); transition: padding .18s ease, box-shadow .18s ease, background .18s ease">
   <div style="max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px">
     <a href="#main" style="display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none">
-      <img src="${LOGO}" alt="Gatherwise" style="height: 26px; width: auto; display: block">
+      <img src="${LOGO}" alt="Gatherwise" width="1500" height="178" style="width: 184px; height: auto; display: block">
     </a>
     <nav data-desktop-nav="" aria-label="Primary" style="display: flex; align-items: center; gap: 30px">
       <div style="display: flex; align-items: center; gap: 26px; font-size: 14.5px; letter-spacing: 0.01em">
-        <a class="gwv2-navlink" href="#timelines" style="text-decoration: none; color: var(--gw-muted)">Features</a>
+        <a class="gwv2-navlink" href="#layouts" style="text-decoration: none; color: var(--gw-muted)">Features</a>
         <a class="gwv2-navlink" href="#pricing" style="text-decoration: none; color: var(--gw-muted)">Pricing</a>
         <a class="gwv2-navlink" href="/compare" style="text-decoration: none; color: var(--gw-muted)">Compare</a>
         <a class="gwv2-navlink" href="${DEMO}" ${EXT} style="text-decoration: none; color: var(--gw-muted)">Book Demo</a>
@@ -112,7 +112,7 @@ const PAGE_HTML = `
         </span>
       </summary>
       <nav data-mobile-nav="" aria-label="Primary mobile" class="gwv2-menu__panel">
-        <a class="gwv2-menu__link" href="#timelines">Features</a>
+        <a class="gwv2-menu__link" href="#layouts">Features</a>
         <a class="gwv2-menu__link" href="#pricing">Pricing</a>
         <a class="gwv2-menu__link" href="/compare">Compare</a>
         <a class="gwv2-menu__link" href="${DEMO}" ${EXT}>Book Demo</a>
@@ -178,6 +178,7 @@ const PAGE_HTML = `
 
       <ul class="gw-offer gw-offer--dark">
         <li class="gw-offer__item">${CHECK}Leads &amp; CRM</li>
+        <li class="gw-offer__item">${CHECK}Calendar &amp; scheduling</li>
         <li class="gw-offer__item">${CHECK}Proposals</li>
         <li class="gw-offer__item">${CHECK}Contracts</li>
         <li class="gw-offer__item">${CHECK}Invoices</li>
@@ -195,45 +196,25 @@ const PAGE_HTML = `
     </div>
   </section>
 
-  <!-- smart timelines -->
-  <section id="timelines" style="background: var(--gw-parchment); padding: var(--gw-section-y) var(--gw-gutter)">
-    <div style="max-width: 1180px; margin: 0 auto">
-      <div style="max-width: 44em">
-        <p class="gw-eyebrow" style="margin: 0 0 18px">Event timelines</p>
-        <h2 class="gw-heading gw-heading--section">The day-of timeline, <span class="gw-heading__accent">drag and drop</span>.</h2>
-        <p style="font-size: 17.5px; line-height: 1.7; color: var(--gw-muted); margin: 20px 0 0; text-wrap: pretty">Share it the way each person needs it — a clean PDF, or a live link that updates itself as you tweak, so you're never re-sending. Filter the timeline so each vendor sees only their part, and invite clients and vendors to collaborate across as many versions as the event calls for.</p>
+  <!-- beautiful layouts -->
+  <section id="layouts" style="background: #FCFAF5; padding: var(--gw-section-y) var(--gw-gutter)">
+    <div data-layout-grid="" style="max-width: 1180px; margin: 0 auto; display: grid; gap: clamp(32px, 4vw, 60px); grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items: center">
+      <div>
+        <p class="gw-eyebrow" style="margin: 0 0 18px">Seating charts</p>
+        <h2 class="gw-heading gw-heading--section">Seating charts and floor plans <span class="gw-heading__accent">worth sharing</span>.</h2>
+        <p style="font-size: 17.5px; line-height: 1.7; color: var(--gw-muted); margin: 20px 0 0; text-wrap: pretty">Lay out tables against the real room, seat the guest list you already have, and send vendors and clients a clean, modern layout in one click — not a photo of a sketch.</p>
+        <ul style="list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px">
+          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.55; color: var(--gw-ink)">${CHECK}Tables and floor plans drawn to the room</li>
+          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.55; color: var(--gw-ink)">${CHECK}Seats pulled from your guest list and meal choices</li>
+          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.55; color: var(--gw-ink)">${CHECK}Share with vendors and clients in one click</li>
+        </ul>
+        <p style="margin: 28px 0 0"><a class="gw-btn gw-btn--link" href="${SIGNUP}">Try it free</a></p>
       </div>
-
-      <figure style="margin: clamp(32px, 4vw, 52px) 0 0">
-        <div class="gw-timeline-frame">
-          <!-- No autoplay attribute: TimelineVideoTrigger starts it once the
-               top third has scrolled into view, and pauses it off screen. With
-               no JS the poster frame stands in. -->
-          <video class="gw-timeline-video" data-scroll-play muted loop playsinline preload="metadata" poster="/index_v2/timeline-poster.jpg" width="1600" height="902" aria-label="A day-of wedding timeline in Gatherwise — drag-and-drop timed items tagged with the client team, vendors and guests.">
-            <source src="/index_v2/timeline.mp4" type="video/mp4">
-          </video>
+      <figure style="margin: 0">
+        <div style="border: 1px solid rgb(var(--gw-ink-rgb) / 0.14); border-radius: 4px; overflow: hidden; background: #fff; box-shadow: 0 40px 90px -50px rgb(var(--gw-ink-rgb) / 0.55)">
+          <img loading="lazy" src="/index_v2/layout-preview.png" width="1212" height="692" alt="A Gatherwise reception seating chart — round guest tables, dance floor, lounge, bar and welcome area drawn to the room." style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover">
         </div>
       </figure>
-
-      <div style="display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: clamp(32px, 4vw, 48px) 0 0; background: rgb(var(--gw-ink-rgb) / 0.15)">
-        <div class="gw-win">
-          <div class="gw-win__number" aria-hidden="true">01</div>
-          <h3 class="gw-win__title">Share a live link or a PDF</h3>
-          <p class="gw-win__text">Export any timeline as a PDF, or share it as a live link. Tweak the run of show and the link updates itself — so you're not re-sending a new file every time something moves.</p>
-        </div>
-        <div class="gw-win">
-          <div class="gw-win__number" aria-hidden="true">02</div>
-          <h3 class="gw-win__title">A custom version per vendor</h3>
-          <p class="gw-win__text">Filter the timeline to each vendor and export their own version — the caterer sees catering, the band sees the band. No one wades through the parts that aren't theirs.</p>
-        </div>
-        <div class="gw-win">
-          <div class="gw-win__number" aria-hidden="true">03</div>
-          <h3 class="gw-win__title">Invite, collaborate, version freely</h3>
-          <p class="gw-win__text">Invite clients and vendors to view and collaborate on the timeline — and create as many versions as you want, for different days, parties or what-ifs.</p>
-        </div>
-      </div>
-
-      <p style="margin: 28px 0 0"><a class="gw-btn gw-btn--link" href="${SIGNUP}">Try it free</a></p>
     </div>
   </section>
 
@@ -386,25 +367,45 @@ const PAGE_HTML = `
     </div>
   </section>
 
-  <!-- beautiful layouts -->
-  <section id="layouts" style="padding: var(--gw-section-y) var(--gw-gutter)">
-    <div data-layout-grid="" style="max-width: 1180px; margin: 0 auto; display: grid; gap: clamp(32px, 4vw, 60px); grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items: center">
-      <div>
-        <p class="gw-eyebrow" style="margin: 0 0 18px">Seating charts</p>
-        <h2 class="gw-heading gw-heading--section">Seating charts and floor plans <span class="gw-heading__accent">worth sharing</span>.</h2>
-        <p style="font-size: 17.5px; line-height: 1.7; color: var(--gw-muted); margin: 20px 0 0; text-wrap: pretty">Lay out tables against the real room, seat the guest list you already have, and send vendors and clients a clean, modern layout in one click — not a photo of a sketch.</p>
-        <ul style="list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px">
-          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.55; color: var(--gw-ink)">${CHECK}Tables and floor plans drawn to the room</li>
-          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.55; color: var(--gw-ink)">${CHECK}Seats pulled from your guest list and meal choices</li>
-          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.55; color: var(--gw-ink)">${CHECK}Share with vendors and clients in one click</li>
-        </ul>
-        <p style="margin: 28px 0 0"><a class="gw-btn gw-btn--link" href="${SIGNUP}">Try it free</a></p>
+  <!-- smart timelines -->
+  <section id="timelines" style="padding: var(--gw-section-y) var(--gw-gutter)">
+    <div style="max-width: 1180px; margin: 0 auto">
+      <div style="max-width: 44em">
+        <p class="gw-eyebrow" style="margin: 0 0 18px">Event timelines</p>
+        <h2 class="gw-heading gw-heading--section">The day-of timeline, <span class="gw-heading__accent">drag and drop</span>.</h2>
+        <p style="font-size: 17.5px; line-height: 1.7; color: var(--gw-muted); margin: 20px 0 0; text-wrap: pretty">Share it the way each person needs it — a clean PDF, or a live link that updates itself as you tweak, so you're never re-sending. Filter the timeline so each vendor sees only their part, and invite clients and vendors to collaborate across as many versions as the event calls for.</p>
       </div>
-      <figure style="margin: 0">
-        <div style="border: 1px solid rgb(var(--gw-ink-rgb) / 0.14); border-radius: 4px; overflow: hidden; background: #fff; box-shadow: 0 40px 90px -50px rgb(var(--gw-ink-rgb) / 0.55)">
-          <img loading="lazy" src="/index_v2/layout-preview.png" width="1212" height="692" alt="A Gatherwise reception seating chart — round guest tables, dance floor, lounge, bar and welcome area drawn to the room." style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover">
+
+      <figure style="margin: clamp(32px, 4vw, 52px) 0 0">
+        <div class="gw-timeline-frame">
+          <!-- No autoplay attribute: TimelineVideoTrigger starts it once the
+               top third has scrolled into view, and pauses it off screen. With
+               no JS the poster frame stands in. -->
+          <video class="gw-timeline-video" data-scroll-play muted loop playsinline preload="metadata" poster="/index_v2/timeline-poster.jpg" width="1600" height="902" aria-label="A day-of wedding timeline in Gatherwise — drag-and-drop timed items tagged with the client team, vendors and guests.">
+            <source src="/index_v2/timeline.mp4" type="video/mp4">
+          </video>
         </div>
       </figure>
+
+      <div style="display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: clamp(32px, 4vw, 48px) 0 0; background: rgb(var(--gw-ink-rgb) / 0.15)">
+        <div class="gw-win">
+          <div class="gw-win__number" aria-hidden="true">01</div>
+          <h3 class="gw-win__title">Share a live link or a PDF</h3>
+          <p class="gw-win__text">Export any timeline as a PDF, or share it as a live link. Tweak the run of show and the link updates itself — so you're not re-sending a new file every time something moves.</p>
+        </div>
+        <div class="gw-win">
+          <div class="gw-win__number" aria-hidden="true">02</div>
+          <h3 class="gw-win__title">A custom version per vendor</h3>
+          <p class="gw-win__text">Filter the timeline to each vendor and export their own version — the caterer sees catering, the band sees the band. No one wades through the parts that aren't theirs.</p>
+        </div>
+        <div class="gw-win">
+          <div class="gw-win__number" aria-hidden="true">03</div>
+          <h3 class="gw-win__title">Invite, collaborate, version freely</h3>
+          <p class="gw-win__text">Invite clients and vendors to view and collaborate on the timeline — and create as many versions as you want, for different days, parties or what-ifs.</p>
+        </div>
+      </div>
+
+      <p style="margin: 28px 0 0"><a class="gw-btn gw-btn--link" href="${SIGNUP}">Try it free</a></p>
     </div>
   </section>
 
@@ -505,9 +506,28 @@ const PAGE_HTML = `
           </blockquote>
           <figcaption class="gw-review__who">
             <img class="gw-review__logo" loading="lazy" src="/index_v2/rocket-science-events.png" alt="Rocket Science Events" style="background: #fff">
-            <span style="font-size: 14.5px; line-height: 1.5; color: var(--gw-muted)"><strong style="color: var(--gw-ink); font-weight: 700">Gretchen Culver</strong><br>Experience Creator &amp; Owner, Rocket Science Events</span>
+            <span style="font-size: 14.5px; line-height: 1.5; color: var(--gw-muted)"><strong style="color: var(--gw-ink); font-weight: 700">Gretchen Culver</strong><br>Experience Creator &amp; Owner, <a class="gw-review__site" href="https://rocketscience.events/" ${EXT}>Rocket Science Events</a></span>
           </figcaption>
           <button type="button" class="gw-review__more" data-review-open="review-culver" aria-haspopup="dialog">Read the full review</button>
+        </div>
+      </figure>
+
+      <figure class="gw-review">
+        <div class="gw-review__media">
+          <img class="gw-review__portrait" loading="lazy" src="/index_v2/candace-kelly.webp" alt="Candace Kelly of Overjoyed Weddings &amp; Events seated outdoors with an album of her work." style="object-position: 50% 38%">
+        </div>
+        <div class="gw-review__body">
+          <blockquote style="margin: 0">
+            <p class="gw-review__quote">“We switched to Gatherwise in the middle of one of our most complex weddings: a three-day celebration built from an open field. Every vendor, document, and timeline lived in one place.”</p>
+          </blockquote>
+          <figcaption class="gw-review__who">
+            <img class="gw-review__logo" loading="lazy" src="/index_v2/overjoyed.png" alt="Overjoyed Weddings &amp; Events">
+            <span style="font-size: 14.5px; line-height: 1.5; color: var(--gw-muted)"><strong style="color: var(--gw-ink); font-weight: 700">Candace Kelly</strong><br>Owner &amp; Lead Planner/Designer, <a class="gw-review__site" href="https://www.overjoyedweddingsandevents.com/" ${EXT}>Overjoyed Weddings &amp; Events</a></span>
+          </figcaption>
+          <div class="gw-review__actions">
+            <button type="button" class="gw-review__more" data-review-open="review-kelly" aria-haspopup="dialog">Read the full review</button>
+            <button type="button" class="gw-review__more" data-gallery-open="gallery-kelly" aria-haspopup="dialog">See the wedding</button>
+          </div>
         </div>
       </figure>
 
@@ -521,25 +541,9 @@ const PAGE_HTML = `
           </blockquote>
           <figcaption class="gw-review__who">
             <img class="gw-review__logo" loading="lazy" src="/index_v2/martin-and-co.jpg" alt="Martin &amp; Co. Premier Event Planning" style="background: #000">
-            <span style="font-size: 14.5px; line-height: 1.5; color: var(--gw-muted)"><strong style="color: var(--gw-ink); font-weight: 700">Shelby Martin</strong><br>Co-Owner &amp; Lead Planner, Martin &amp; Co</span>
+            <span style="font-size: 14.5px; line-height: 1.5; color: var(--gw-muted)"><strong style="color: var(--gw-ink); font-weight: 700">Shelby Martin</strong><br>Co-Owner &amp; Lead Planner, <a class="gw-review__site" href="https://www.martinco-events.com/" ${EXT}>Martin &amp; Co</a></span>
           </figcaption>
           <button type="button" class="gw-review__more" data-review-open="review-martin" aria-haspopup="dialog">Read the full review</button>
-        </div>
-      </figure>
-
-      <figure class="gw-review">
-        <div class="gw-review__media">
-          <img class="gw-review__portrait" loading="lazy" src="/index_v2/candace-kelly.webp" alt="Candace Kelly of Overjoyed Weddings &amp; Events seated outdoors with an album of her work." style="object-position: 50% 38%">
-        </div>
-        <div class="gw-review__body">
-          <blockquote style="margin: 0">
-            <p class="gw-review__quote">“Having both our event-planning system and website created through Gatherwise has helped everything feel more cohesive and aligned with the elevated experience we want to provide.”</p>
-          </blockquote>
-          <figcaption class="gw-review__who">
-            <img class="gw-review__logo" loading="lazy" src="/index_v2/overjoyed.png" alt="Overjoyed Weddings &amp; Events">
-            <span style="font-size: 14.5px; line-height: 1.5; color: var(--gw-muted)"><strong style="color: var(--gw-ink); font-weight: 700">Candace Kelly</strong><br>Owner &amp; Lead Planner/Designer, Overjoyed Weddings &amp; Events</span>
-          </figcaption>
-          <button type="button" class="gw-review__more" data-review-open="review-kelly" aria-haspopup="dialog">Read the full review</button>
         </div>
       </figure>
 
@@ -553,7 +557,7 @@ const PAGE_HTML = `
           </blockquote>
           <figcaption class="gw-review__who">
             <img class="gw-review__logo" loading="lazy" src="https://5e364458276059f98e6f71fb28ad5255.cdn.bubble.io/f1776888406327x121972771338876960/farkas.png" alt="Farkas Events">
-            <span style="font-size: 14.5px; line-height: 1.5; color: var(--gw-muted)"><strong style="color: var(--gw-ink); font-weight: 700">Paige Farkas</strong><br>Owner &amp; Lead Planner, Farkas Events</span>
+            <span style="font-size: 14.5px; line-height: 1.5; color: var(--gw-muted)"><strong style="color: var(--gw-ink); font-weight: 700">Paige Farkas</strong><br>Owner &amp; Lead Planner, <a class="gw-review__site" href="https://farkasevents.com/" ${EXT}>Farkas Events</a></span>
           </figcaption>
           <button type="button" class="gw-review__more" data-review-open="review-farkas" aria-haspopup="dialog">Read the full review</button>
         </div>
@@ -565,7 +569,7 @@ const PAGE_HTML = `
         <button type="button" class="gw-modal__close" data-review-close aria-label="Close">${CLOSE_ICON}</button>
         <header class="gw-modal__head">
           <img class="gw-review__logo" loading="lazy" src="/index_v2/rocket-science-events.png" alt="Rocket Science Events" style="background: #fff">
-          <span style="font-size: 14.5px; line-height: 1.5; color: var(--gw-muted)"><strong id="review-culver-name" style="color: var(--gw-ink); font-weight: 700">Gretchen Culver</strong><br>Experience Creator &amp; Owner, Rocket Science Events</span>
+          <span style="font-size: 14.5px; line-height: 1.5; color: var(--gw-muted)"><strong id="review-culver-name" style="color: var(--gw-ink); font-weight: 700">Gretchen Culver</strong><br>Experience Creator &amp; Owner, <a class="gw-review__site" href="https://rocketscience.events/" ${EXT}>Rocket Science Events</a></span>
         </header>
         <div class="gw-modal__body">
           <p class="gw-modal__lede">“Simply put, I'm in love with Gatherwise.”</p>
@@ -581,13 +585,43 @@ const PAGE_HTML = `
         <button type="button" class="gw-modal__close" data-review-close aria-label="Close">${CLOSE_ICON}</button>
         <header class="gw-modal__head">
           <img class="gw-review__logo" loading="lazy" src="/index_v2/overjoyed.png" alt="Overjoyed Weddings &amp; Events">
-          <span style="font-size: 14.5px; line-height: 1.5; color: var(--gw-muted)"><strong id="review-kelly-name" style="color: var(--gw-ink); font-weight: 700">Candace Kelly</strong><br>Owner &amp; Lead Planner/Designer, Overjoyed Weddings &amp; Events</span>
+          <span style="font-size: 14.5px; line-height: 1.5; color: var(--gw-muted)"><strong id="review-kelly-name" style="color: var(--gw-ink); font-weight: 700">Candace Kelly</strong><br>Owner &amp; Lead Planner/Designer, <a class="gw-review__site" href="https://www.overjoyedweddingsandevents.com/" ${EXT}>Overjoyed Weddings &amp; Events</a></span>
         </header>
         <div class="gw-modal__body">
-          <p class="gw-modal__lede">“Gatherwise has become such a meaningful part of how I organize our events.”</p>
-          <p class="gw-modal__text">Gatherwise has become such a meaningful part of how I organize our events and thoughtfully guide our couples through the planning process. Having both our event-planning system and website created through Gatherwise has helped everything feel more cohesive and aligned with the elevated experience we want to provide.</p>
+          <p class="gw-modal__lede">“Gatherwise has become such a meaningful part of how I organize our events and thoughtfully guide our couples through the planning process. Having both our event-planning system and website created through Gatherwise has helped everything feel more cohesive and aligned with the elevated experience we want to provide.”</p>
+          <p class="gw-modal__text">We switched to Gatherwise in the middle of one of our most complex weddings: Molly and Peter's three-day celebration in Cashiers. The brand-new venue they had booked wasn't finished in time, so we built the entire wedding from the ground up on a property that meant a great deal to their family. We turned an open field into a full event, with multiple tents, rentals, and a long list of vendors. In the end, it made the weekend even more special.</p>
+          <p class="gw-modal__text">Around that time, we dropped all of our other planning software and moved everything into Gatherwise. It was the perfect fit for the kind of weddings we plan. Every vendor detail, document, and timeline lived in one place, which kept a multi-day build-out organized from start to finish.</p>
+          <p class="gw-modal__text">It made a difference for our couple, too. With their plans changing so close to the wedding, the last thing they needed was to juggle several different apps. Gatherwise gave them one clear, visual place to see their documents and timeline, so they always knew where things stood.</p>
+          <p class="gw-modal__text">For a boutique, full-service planning studio like ours, Gatherwise has become exactly what we needed.</p>
+          <button type="button" class="gw-btn gw-btn--ghost gw-modal__cta" data-gallery-open="gallery-kelly" aria-haspopup="dialog">See the wedding</button>
         </div>
       </div>
+    </dialog>
+
+    <dialog class="gw-lightbox" id="gallery-kelly" aria-label="Molly and Peter's wedding, planned by Overjoyed Weddings &amp; Events in Gatherwise">
+      <button type="button" class="gw-lightbox__close" data-gallery-close aria-label="Close">${CLOSE_ICON}</button>
+      <p class="gw-lightbox__title">Molly &amp; Peter's wedding · Planned by Overjoyed Weddings &amp; Events in Gatherwise</p>
+      <div class="gw-lightbox__stage">
+        <figure class="gw-lightbox__slide is-active" data-gallery-slide>
+          <img loading="lazy" src="/index_v2/overjoyed-molly-peter-0-tents.webp" width="1024" height="1536" alt="Aerial view of the clear and sailcloth tents set up in an open field, with the couple walking across the lawn.">
+          <figcaption class="gw-lightbox__credit">Photo credit: Kelsey Nelson</figcaption>
+        </figure>
+        <figure class="gw-lightbox__slide" data-gallery-slide>
+          <img loading="lazy" src="/index_v2/overjoyed-molly-peter-1-ceremony.webp" width="1024" height="1535" alt="Molly and Peter kiss in the aisle under a clear ceremony tent as guests cheer.">
+          <figcaption class="gw-lightbox__credit">Photo credit: Kelsey Nelson</figcaption>
+        </figure>
+        <figure class="gw-lightbox__slide" data-gallery-slide>
+          <img loading="lazy" src="/index_v2/overjoyed-molly-peter-2-reception.webp" width="1024" height="1535" alt="Reception tables with green linens, gold chairs and greenery-wrapped tent poles.">
+          <figcaption class="gw-lightbox__credit">Photo credit: Kelsey Nelson</figcaption>
+        </figure>
+        <figure class="gw-lightbox__slide" data-gallery-slide>
+          <img loading="lazy" src="/index_v2/overjoyed-molly-peter-3-first-dance.webp" width="1024" height="1535" alt="Peter lifts Molly during their first dance under the sailcloth tent's chandeliers.">
+          <figcaption class="gw-lightbox__credit">Photo credit: Kelsey Nelson</figcaption>
+        </figure>
+      </div>
+      <button type="button" class="gw-lightbox__nav gw-lightbox__nav--prev" data-gallery-prev aria-label="Previous photo">${ARROW_LEFT}</button>
+      <button type="button" class="gw-lightbox__nav gw-lightbox__nav--next" data-gallery-next aria-label="Next photo">${ARROW_RIGHT}</button>
+      <p class="gw-lightbox__count" data-gallery-count aria-live="polite">1 / 4</p>
     </dialog>
 
     <dialog class="gw-modal" id="review-farkas" aria-labelledby="review-farkas-name">
@@ -595,7 +629,7 @@ const PAGE_HTML = `
         <button type="button" class="gw-modal__close" data-review-close aria-label="Close">${CLOSE_ICON}</button>
         <header class="gw-modal__head">
           <img class="gw-review__logo" loading="lazy" src="https://5e364458276059f98e6f71fb28ad5255.cdn.bubble.io/f1776888406327x121972771338876960/farkas.png" alt="Farkas Events">
-          <span style="font-size: 14.5px; line-height: 1.5; color: var(--gw-muted)"><strong id="review-farkas-name" style="color: var(--gw-ink); font-weight: 700">Paige Farkas</strong><br>Owner &amp; Lead Planner, Farkas Events</span>
+          <span style="font-size: 14.5px; line-height: 1.5; color: var(--gw-muted)"><strong id="review-farkas-name" style="color: var(--gw-ink); font-weight: 700">Paige Farkas</strong><br>Owner &amp; Lead Planner, <a class="gw-review__site" href="https://farkasevents.com/" ${EXT}>Farkas Events</a></span>
         </header>
         <div class="gw-modal__body">
           <p class="gw-modal__lede">“An absolute game changer as a solo planner managing multiple couples.”</p>
@@ -610,7 +644,7 @@ const PAGE_HTML = `
         <button type="button" class="gw-modal__close" data-review-close aria-label="Close">${CLOSE_ICON}</button>
         <header class="gw-modal__head">
           <img class="gw-review__logo" loading="lazy" src="/index_v2/martin-and-co.jpg" alt="Martin &amp; Co. Premier Event Planning" style="background: #000">
-          <span style="font-size: 14.5px; line-height: 1.5; color: var(--gw-muted)"><strong id="review-martin-name" style="color: var(--gw-ink); font-weight: 700">Shelby Martin</strong><br>Co-Owner &amp; Lead Planner, Martin &amp; Co</span>
+          <span style="font-size: 14.5px; line-height: 1.5; color: var(--gw-muted)"><strong id="review-martin-name" style="color: var(--gw-ink); font-weight: 700">Shelby Martin</strong><br>Co-Owner &amp; Lead Planner, <a class="gw-review__site" href="https://www.martinco-events.com/" ${EXT}>Martin &amp; Co</a></span>
         </header>
         <div class="gw-modal__body">
           <p class="gw-modal__lede">“Our clients love having everything for their event in one place.”</p>
@@ -801,7 +835,7 @@ const PAGE_HTML = `
 <footer class="gw-site-footer">
   <div class="gw-site-footer__inner">
     <div class="gw-site-footer__brand">
-      <img loading="lazy" src="${LOGO}" alt="Gatherwise" style="height: 26px; width: auto; display: block; filter: brightness(0) invert(1); opacity: 0.9">
+      <img loading="lazy" src="${LOGO}" alt="Gatherwise" width="1500" height="178" style="width: 184px; max-width: none; height: auto; display: block; filter: brightness(0) invert(1); opacity: 0.9">
       <p style="font-size: 15px; line-height: 1.65; color: rgb(var(--gw-parchment-rgb) / 0.6); margin: 18px 0 0; max-width: 26em">Event planning software and CRM for planners — solo or with a team. Timelines, seating, guests, vendors, budgets and billing in one place.</p>
     </div>
     <nav aria-label="Product" class="gw-site-footer__nav">
