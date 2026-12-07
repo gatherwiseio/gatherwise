@@ -12,8 +12,8 @@
  * reproduced in the ~40 lines below and the choreography is ported verbatim.
  *
  * Two other substitutions, both deliberate:
- *  - Playfair Display / DM Sans become the page's own Cormorant Garamond and
- *    Albert Sans, already loaded via next/font. No extra font requests.
+ *  - Playfair Display becomes the page's own Cormorant Garamond; DM Sans is
+ *    the page's body font too, already loaded via next/font. No extra font requests.
  *  - The Unsplash avatars are served from /public instead of a third-party CDN.
  *
  * Cost control: the frame loop only runs while the figure is on screen and the
@@ -694,7 +694,12 @@ export default function ChecklistAnimation() {
       setT(time);
       raf = requestAnimationFrame(step);
     };
-    const start = () => {
+    const start = (fresh: boolean) => {
+      // back in view after scrolling away: play from the top
+      if (fresh) {
+        time = 0;
+        setT(0);
+      }
       if (raf) return;
       last = 0;
       raf = requestAnimationFrame(step);
@@ -707,8 +712,8 @@ export default function ChecklistAnimation() {
     // Arming, the off-screen park and the hidden-tab park all live in
     // watchActivation — see scrollActivation.ts for why the geometry is
     // re-read live rather than trusted from an observer entry.
-    const unwatch = watchActivation(el, (active) =>
-      active ? start() : stop(),
+    const unwatch = watchActivation(el, (active, fresh) =>
+      active ? start(fresh) : stop(),
     );
 
     return () => {

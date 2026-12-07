@@ -12,8 +12,8 @@
  * easings — so it is reproduced below and the choreography is ported verbatim.
  *
  * Two substitutions, both matching what ChecklistAnimation already does:
- *  - Playfair Display / DM Sans become the page's own Cormorant Garamond and
- *    Albert Sans, and the design's #B4874A accent becomes the site gold.
+ *  - Playfair Display becomes the page's own Cormorant Garamond; DM Sans is
+ *    the page's body font too, and the design's #B4874A accent becomes the site gold.
  *  - The Unsplash avatars are the local files the checklist animation already
  *    ships, so this adds no image requests of its own.
  *
@@ -803,7 +803,12 @@ export default function VendorAnimation() {
       setT(time);
       raf = requestAnimationFrame(step);
     };
-    const start = () => {
+    const start = (fresh: boolean) => {
+      // back in view after scrolling away: play from the top
+      if (fresh) {
+        time = 0;
+        setT(0);
+      }
       if (raf) return;
       last = 0;
       raf = requestAnimationFrame(step);
@@ -816,8 +821,8 @@ export default function VendorAnimation() {
     // Arming, the off-screen park and the hidden-tab park all live in
     // watchActivation — see scrollActivation.ts for why the geometry is
     // re-read live rather than trusted from an observer entry.
-    const unwatch = watchActivation(el, (active) =>
-      active ? start() : stop(),
+    const unwatch = watchActivation(el, (active, fresh) =>
+      active ? start(fresh) : stop(),
     );
 
     return () => {

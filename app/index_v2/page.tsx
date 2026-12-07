@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Albert_Sans } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import HeroTrialEnhancer from "./HeroTrialEnhancer";
 import ReviewsCarousel from "./ReviewsCarousel";
 import ChecklistAnimationMount from "./ChecklistAnimationMount";
@@ -7,11 +7,13 @@ import StackAnimationTrigger from "./StackAnimationTrigger";
 import VendorAnimationMount from "./VendorAnimationMount";
 import TimelineVideoTrigger from "./TimelineVideoTrigger";
 import BudgetAnimationMount from "./BudgetAnimationMount";
+import HeroFloorPlan from "./HeroFloorPlan";
+import LayoutSwapTrigger from "./LayoutSwapTrigger";
 import { STACK_ANIMATION_HTML } from "./stackAnimation";
 import "./index_v2.css";
 
 // Scoped to this route: the homepage design uses its own editorial type pairing
-// (Cormorant Garamond display + Albert Sans body) rather than the site-wide
+// (Cormorant Garamond display + DM Sans body) rather than the site-wide
 // brand fonts. The CSS variables are consumed by index_v2.css via
 // --gw-font-display / --gw-font-body.
 const cormorant = Cormorant_Garamond({
@@ -21,8 +23,8 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-const albertSans = Albert_Sans({
-  variable: "--font-albert-sans",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
   display: "swap",
 });
@@ -126,12 +128,12 @@ const PAGE_HTML = `
 <main id="main">
 
   <!-- hero -->
-  <section style="padding: clamp(56px, 7vw, 100px) var(--gw-gutter) clamp(48px, 6vw, 84px)">
+  <section class="gw-hero" style="padding: clamp(32px, 4.5vw, 64px) var(--gw-gutter) clamp(48px, 6vw, 84px)">
     <div data-hero-grid="" style="max-width: 1180px; margin: 0 auto; display: grid; gap: clamp(40px, 5vw, 72px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: center">
       <div>
         <p class="gw-eyebrow" style="margin: 0 0 16px">EVENT PLANNING SOFTWARE FOR EVENT PROS</p>
         <h1 class="gw-heading gw-heading--display"><span class="gw-heading__accent">Effortless</span> event planning starts here.</h1>
-        <p style="font-size: 17.5px; line-height: 1.7; color: var(--gw-muted); margin: 24px 0 0; max-width: 30em; text-wrap: pretty">Timelines, vendors, budgets, guest lists, proposals and invoices—organized in one platform built just for planners.</p>
+        <p style="font-size: 17.5px; line-height: 1.7; color: var(--gw-muted); margin: 24px 0 0; max-width: 30em; text-wrap: pretty">Timelines, vendors, budgets, guest lists, floor plans &amp; layouts, proposals and invoices—organized in one platform built just for planners.</p>
 
         <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 0; max-width: 460px">
           <input id="hero-email" class="gw-input" type="email" placeholder="you@yourstudio.com" autocomplete="email" aria-label="Work email" style="flex: 1 1 220px; min-width: 0; height: 52px; padding: 0 16px; font-family: var(--gw-font-body); font-size: 15.5px; color: var(--gw-ink); background: #fff">
@@ -144,9 +146,10 @@ const PAGE_HTML = `
         </div>
       </div>
 
-      <figure style="margin: 0">
-        <div style="border: 1px solid rgb(var(--gw-ink-rgb) / 0.14); border-radius: 4px; overflow: hidden; background: #fff; box-shadow: 0 40px 90px -50px rgb(var(--gw-ink-rgb) / 0.55)">
-          <img src="/index_v2/hero-tasks.png" width="1524" height="1004" alt="The Gatherwise task board for a wedding — tasks grouped into sections with assignees and due dates." fetchpriority="high" style="display: block; width: 100%; height: auto; aspect-ratio: 1524 / 1004; object-fit: cover">
+      <figure class="gw-fp">
+        <!-- Poster = the first frame. HeroFloorPlan swaps in the live CSS 3D room once the page is idle. -->
+        <div id="gw-hero-floorplan" class="gw-fp__frame">
+          <img class="gw-fp__poster" src="/index_v2/floorplan/poster.webp" width="1780" height="1200" alt="An event floor plan drawn to scale in Gatherwise, with round guest tables, a head table, dance floor and ceremony arch, rising into a 3D room layout." fetchpriority="high" decoding="async">
         </div>
       </figure>
     </div>
@@ -157,6 +160,7 @@ const PAGE_HTML = `
       <span>Tasks</span>
       <span>Budgets</span>
       <span>Guests &amp; seating</span>
+      <span>Floor plans &amp; layouts</span>
       <span>Vendors</span>
       <span>Proposals &amp; contracts</span>
       <span>Invoicing</span>
@@ -198,21 +202,29 @@ const PAGE_HTML = `
 
   <!-- beautiful layouts -->
   <section id="layouts" style="background: #FCFAF5; padding: var(--gw-section-y) var(--gw-gutter)">
-    <div data-layout-grid="" style="max-width: 1180px; margin: 0 auto; display: grid; gap: clamp(32px, 4vw, 60px); grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items: center">
+    <div data-layout-grid="" class="gw-layouts-grid" style="max-width: 1180px; margin: 0 auto; display: grid; gap: clamp(32px, 4vw, 60px); align-items: center">
       <div>
         <p class="gw-eyebrow" style="margin: 0 0 18px">Seating charts</p>
         <h2 class="gw-heading gw-heading--section">Seating charts and floor plans <span class="gw-heading__accent">worth sharing</span>.</h2>
         <p style="font-size: 17.5px; line-height: 1.7; color: var(--gw-muted); margin: 20px 0 0; text-wrap: pretty">Lay out tables against the real room, seat the guest list you already have, and send vendors and clients a clean, modern layout in one click — not a photo of a sketch.</p>
         <ul style="list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px">
-          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.55; color: var(--gw-ink)">${CHECK}Tables and floor plans drawn to the room</li>
-          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.55; color: var(--gw-ink)">${CHECK}Seats pulled from your guest list and meal choices</li>
-          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.55; color: var(--gw-ink)">${CHECK}Share with vendors and clients in one click</li>
+          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.55; color: var(--gw-ink); text-wrap: balance">${CHECK}Upload your venue&rsquo;s floor plan, or start from our floor plan library</li>
+          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.55; color: var(--gw-ink); text-wrap: balance">${CHECK}Tables and floor plans drawn to the room</li>
+          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.55; color: var(--gw-ink); text-wrap: balance">${CHECK}Switch any 2D floor plan to 3D and take a virtual tour of the room</li>
+          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.55; color: var(--gw-ink); text-wrap: balance">${CHECK}Generate custom objects with AI, like a stage, lounge set or photo booth</li>
+          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.55; color: var(--gw-ink); text-wrap: balance">${CHECK}Seats pulled from your guest list and meal choices</li>
+          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.55; color: var(--gw-ink); text-wrap: balance">${CHECK}Share with vendors and clients in one click</li>
         </ul>
         <p style="margin: 28px 0 0"><a class="gw-btn gw-btn--link" href="${SIGNUP}">Try it free</a></p>
       </div>
       <figure style="margin: 0">
-        <div style="border: 1px solid rgb(var(--gw-ink-rgb) / 0.14); border-radius: 4px; overflow: hidden; background: #fff; box-shadow: 0 40px 90px -50px rgb(var(--gw-ink-rgb) / 0.55)">
-          <img loading="lazy" src="/index_v2/layout-preview.png" width="1212" height="692" alt="A Gatherwise reception seating chart — round guest tables, dance floor, lounge, bar and welcome area drawn to the room." style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover">
+        <!-- 2D plan, then a wipe into the same layout in 3D. Paused on the 2D
+             frame until LayoutSwapTrigger sees it on screen; replays from the
+             2D plan each time it scrolls back into view. -->
+        <div class="gw-layout-swap" data-layout-swap="">
+          <img class="gw-layout-swap__img" loading="lazy" decoding="async" src="/index_v2/layout-2d.webp" width="2000" height="1086" alt="A Gatherwise floor plan in 2D: an uploaded venue plan with ceremony rows, round and serpentine guest tables, dance floor, bars and a food truck, with options to upload a floor plan or browse the floor plan library.">
+          <img class="gw-layout-swap__img gw-layout-swap__3d" loading="lazy" decoding="async" src="/index_v2/layout-3d.webp" width="2000" height="1086" alt="The same event layout switched to 3D view: the venue, ceremony seating, tables, dance floor and tents shown in a 3D model with views for walk, tour, lighting and guest names.">
+          <span class="gw-layout-swap__line" aria-hidden="true"></span>
         </div>
       </figure>
     </div>
@@ -378,12 +390,13 @@ const PAGE_HTML = `
 
       <figure style="margin: clamp(32px, 4vw, 52px) 0 0">
         <div class="gw-timeline-frame">
-          <!-- No autoplay attribute: TimelineVideoTrigger starts it once the
-               top third has scrolled into view, and pauses it off screen. With
-               no JS the poster frame stands in. -->
+          <img class="gw-timeline-img" loading="lazy" decoding="async" src="/index_v2/timeline.webp" width="2000" height="1085" alt="A multi-day event timeline in Gatherwise — timed items with locations, notes and photos, each tagged with the client team, vendors and guests responsible, plus bulk assign, shift time and delete.">
+          <!-- The screencast is kept in the repo (public/index_v2/timeline.mp4 and
+               timeline-poster.jpg) to swap back in; TimelineVideoTrigger does
+               nothing while there is no video[data-scroll-play] on the page:
           <video class="gw-timeline-video" data-scroll-play muted loop playsinline preload="metadata" poster="/index_v2/timeline-poster.jpg" width="1600" height="902" aria-label="A day-of wedding timeline in Gatherwise — drag-and-drop timed items tagged with the client team, vendors and guests.">
             <source src="/index_v2/timeline.mp4" type="video/mp4">
-          </video>
+          </video> -->
         </div>
       </figure>
 
@@ -894,15 +907,17 @@ export default function Page() {
   return (
     <>
       <div
-        className={`${cormorant.variable} ${albertSans.variable} gwv2`}
+        className={`${cormorant.variable} ${dmSans.variable} gwv2`}
         dangerouslySetInnerHTML={{ __html: PAGE_HTML }}
       />
       <HeroTrialEnhancer />
+      <HeroFloorPlan />
       <ReviewsCarousel />
       <ChecklistAnimationMount />
       <StackAnimationTrigger />
       <VendorAnimationMount />
       <TimelineVideoTrigger />
+      <LayoutSwapTrigger />
       <BudgetAnimationMount />
     </>
   );

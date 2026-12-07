@@ -1,68 +1,61 @@
 /**
  * Shared scroll/visibility gate for the index_v2 motion pieces.
  *
- * Every animation on the page wants the same two things: stay parked until the
+ * Every animation on the page wants the same things: stay parked until the
  * viewer has actually reached it, so the sequence is caught from its opening
- * beat rather than somewhere in the middle; and cost nothing while it is off
- * screen or the tab is in the background.
+ * beat rather than somewhere in the middle; start over from that opening beat
+ * every time the viewer scrolls away and comes back; and cost nothing while it
+ * is off screen or the tab is in the background.
  *
- * The obvious way to write that — arm inside an IntersectionObserver callback,
- * off the entry's own boundingClientRect — has a hole, and it shows up as "I
- * came back to the tab and the animation never played". An IO callback only
- * fires when the intersection ratio crosses a threshold. If the viewer stops
- * scrolling while the element is intersecting but its midpoint has not yet
- * reached the bottom of the viewport, `armed` is evaluated once, as false, and
- * nothing schedules a re-evaluation: further scrolling inside the range it has
- * already crossed fires no callback, so the piece stays parked for the rest of
- * the visit. Leaving and re-entering the tab does not rescue it either, since
- * visibilitychange only re-reads the same stale flag.
+ * The geometry is read live from getBoundingClientRect() on scroll, resize,
+ * visibilitychange and pageshow (a bfcache restore replays no effects and may
+ * fire no visibilitychange), with an IntersectionObserver as an extra nudge for
+ * movement no scroll event reports, like images above the fold settling.
+ * Trusting an observer entry alone has a hole: its callback fires only when a
+ * threshold is crossed, so a viewer who stops scrolling between thresholds
+ * leaves the piece evaluated once, stale, for the rest of the visit.
  *
- * So the arming geometry is read live from getBoundingClientRect() on scroll,
- * resize, visibilitychange and pageshow — that last one because a bfcache
- * restore ("go back") replays no effects and may fire no visibilitychange — and
- * the observer is kept only as an extra nudge for movement no scroll event
- * reports, like images above the fold settling. The scroll listener is passive,
- * coalesced to a single rAF, and dropped the moment arming succeeds: arming is
- * one-way, so steady-state cost is the observer alone, exactly as before.
+ * The scroll listener stays attached for the life of the page (passive, and
+ * coalesced to one rAF), because arming is no longer one-way: once the element
+ * is fully off screen it disarms, so the next visit waits for the same reveal
+ * line again and starts fresh. Leaving and coming back resumes nothing.
  *
- * `onChange` is called only when the answer actually flips.
+ * `onChange(active, fresh)` is called only when `active` flips. `fresh` is true
+ * on the first activation after arming (play from the start) and false when it
+ * is only coming back from a hidden tab (carry on where it was).
  */
 
 export function watchActivation(
   el: Element,
-  onChange: (active: boolean) => void,
+  onChange: (active: boolean, fresh: boolean) => void,
   // how far down the element the viewport's bottom edge has to reach before it
   // counts as reached. Rect maths rather than an intersectionRatio threshold,
   // which an element taller than the viewport could never hit.
   reveal = 0.5,
 ): () => void {
   let armed = false;
+  let fresh = false;
   let active: boolean | null = null;
   let raf = 0;
-  let listening = false;
-
-  // Declared as hoisted functions: emit() drops the scroll listener the first
-  // time it arms, and schedule() is what that listener is registered as.
-  function detach() {
-    if (!listening) return;
-    listening = false;
-    window.removeEventListener("scroll", schedule);
-  }
 
   function emit() {
     const r = el.getBoundingClientRect();
     const onScreen =
       r.height > 0 && r.width > 0 && r.bottom > 0 && r.top < window.innerHeight;
 
-    if (!armed && onScreen) {
-      armed = r.top + r.height * reveal <= window.innerHeight;
-      if (armed) detach();
+    if (!onScreen) {
+      // fully gone: the next visit has to reach the reveal line again
+      armed = false;
+    } else if (!armed && r.top + r.height * reveal <= window.innerHeight) {
+      armed = true;
+      fresh = true;
     }
 
     const next = armed && onScreen && !document.hidden;
     if (next === active) return;
     active = next;
-    onChange(next);
+    onChange(next, next && fresh);
+    if (next) fresh = false;
   }
 
   function schedule() {
@@ -74,7 +67,6 @@ export function watchActivation(
   }
 
   window.addEventListener("scroll", schedule, { passive: true });
-  listening = true;
   window.addEventListener("resize", schedule);
   window.addEventListener("pageshow", emit);
   document.addEventListener("visibilitychange", emit);
@@ -88,7 +80,7 @@ export function watchActivation(
 
   return () => {
     if (raf) cancelAnimationFrame(raf);
-    detach();
+    window.removeEventListener("scroll", schedule);
     window.removeEventListener("resize", schedule);
     window.removeEventListener("pageshow", emit);
     document.removeEventListener("visibilitychange", emit);

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Cormorant_Garamond, Karla } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import styles from "./page.module.css";
 
 // Cookie policy for gatherwise.io and app.gatherwise.io. The consent banner
@@ -15,8 +15,8 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-const karla = Karla({
-  variable: "--font-karla",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
   display: "swap",
 });
@@ -127,7 +127,7 @@ function Table({ rows }: { rows: Row[] }) {
 
 export default function Page() {
   return (
-    <div className={`${cormorant.variable} ${karla.variable} ${styles.page}`}>
+    <div className={`${cormorant.variable} ${dmSans.variable} ${styles.page}`}>
       <header className={styles.header}>
         <div className={styles.brand}>
           <Link href="/" className={styles.brandName}>

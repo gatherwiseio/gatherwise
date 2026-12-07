@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Cormorant_Garamond, Karla } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import { competitors } from "./competitors";
 import { SoftwareApplicationJsonLd } from "./jsonld";
 import shared from "./compare-shared.module.css";
@@ -13,8 +13,8 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-const karla = Karla({
-  variable: "--font-karla",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
   display: "swap",
 });
@@ -30,7 +30,7 @@ const SIGNUP = "https://app.gatherwise.io/login?m=signup";
 
 export default function Page() {
   return (
-    <div className={`${cormorant.variable} ${karla.variable} ${styles.page}`}>
+    <div className={`${cormorant.variable} ${dmSans.variable} ${styles.page}`}>
       <header className={styles.header}>
         <div className={styles.brand}>
           <Link href="/" className={styles.brandName}>

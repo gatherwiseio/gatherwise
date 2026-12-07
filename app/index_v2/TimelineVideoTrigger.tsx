@@ -8,8 +8,7 @@
  * decoding it.
  *
  * Off screen it pauses (the browser already handles the hidden-tab case for
- * media). Coming back resumes rather than restarting; only the first play is
- * aligned to the beginning. Under prefers-reduced-motion it never starts, so
+ * media). Scrolling back to it plays from the beginning again. Under prefers-reduced-motion it never starts, so
  * the poster frame is what a visitor gets — this component owns that decision
  * now that the markup carries no autoplay of its own.
  *
@@ -35,19 +34,15 @@ export default function TimelineVideoTrigger() {
     if (!video) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let started = false;
-
     return watchActivation(
       video,
-      (active) => {
+      (active, fresh) => {
         if (!active || reduceMotion.matches) {
           video.pause();
           return;
         }
-        if (!started) {
-          started = true;
-          video.currentTime = 0;
-        }
+        // each visit plays from the start
+        if (fresh) video.currentTime = 0;
         // play() rejects if the browser declines (a muted inline video is
         // normally allowed, but low-power mode can still refuse) — nothing to
         // recover, the poster simply stays put.

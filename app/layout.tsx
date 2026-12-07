@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Be_Vietnam_Pro, Source_Serif_4 } from "next/font/google";
+import { DM_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import Analytics from "./analytics";
 
-const beVietnam = Be_Vietnam_Pro({
-  variable: "--font-be-vietnam",
+// DM Sans is a variable font, so one file covers every weight
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 const sourceSerif = Source_Serif_4({
@@ -48,7 +49,7 @@ export default function RootLayout({
     // differences on these two tags, not anything inside them.
     <html
       lang="en"
-      className={`${beVietnam.variable} ${sourceSerif.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${sourceSerif.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-background text-foreground" suppressHydrationWarning>

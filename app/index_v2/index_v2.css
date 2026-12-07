@@ -1,6 +1,6 @@
 /* ============================================================================
    Gatherwise Homepage v2 — imported from the "Gatherwise Homepage" Claude Design
-   project. Editorial / classical system: Cormorant Garamond (display) + Karla
+   project. Editorial / classical system: Cormorant Garamond (display) + DM Sans
    (body), warm parchment palette.
 
    Everything is scoped under .gwv2 so the root layout (which sets site-wide
@@ -29,7 +29,7 @@
 
   /* type — wired to next/font (loaded in page.tsx) with the DS fallbacks */
   --gw-font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --gw-font-body: var(--font-albert-sans), "Albert Sans", Helvetica, Arial, sans-serif;
+  --gw-font-body: var(--font-dm-sans), "DM Sans", Helvetica, Arial, sans-serif;
 
   /* rhythm */
   --gw-radius: 5px;
@@ -77,6 +77,14 @@
   object-position: center top;
   /* Kill subpixel hairline gaps under the video in some browsers */
   margin-bottom: -1px;
+}
+
+/* Timeline screenshot, standing in for the screencast */
+.gwv2 .gw-timeline-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2000 / 1085;
 }
 
 /* :where() keeps these base link rules at element-only specificity (0,0,1),
@@ -273,7 +281,7 @@
 
 .gw-heading {
   font-family: var(--gw-font-display);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.01em;
   color: var(--gw-ink);
@@ -2058,4 +2066,189 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gw-muted-soft);
+}
+/* Never leave one or two modules alone on a second line: on wide screens the
+   row tightens its gaps to stay on one line; below that the eight modules
+   sit in an even grid (4 + 4, then 2 × 4 on phones) under the label. */
+@media (min-width: 1100px) {
+  .gwv2 .gw-hero-modules {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 10px clamp(14px, 1.6vw, 28px);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 1099.98px) {
+  .gwv2 .gw-hero-modules {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px 20px;
+  }
+  .gwv2 .gw-hero-modules__label {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  .gwv2 .gw-hero-modules {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Hero: to-scale floor plan that stands up into a 3D room (HeroFloorPlan.tsx).
+   The poster is the flat-plan frame; the live stage is laid over it. */
+.gwv2 .gw-fp {
+  margin: 0;
+}
+/* the room is drawn with air around it, so let it run past the column:
+   edge to edge when stacked, and off the right side of the page beside the
+   headline. The hero clips the overflow so the page never scrolls sideways. */
+.gwv2 .gw-hero {
+  overflow-x: clip;
+}
+.gwv2 .gw-fp__frame {
+  position: relative;
+  width: calc(106% + 2 * var(--gw-gutter));
+  margin: -3% 0 -4% calc(-3% - var(--gw-gutter));
+  aspect-ratio: 890 / 600;
+}
+@media (min-width: 1000px) {
+  .gwv2 .gw-fp__frame {
+    width: 128%;
+    margin: -5% 0 -5% -6%;
+  }
+}
+.gwv2 .gw-fp__poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.gwv2 .gw-fp__frame.is-live .gw-fp__poster {
+  visibility: hidden;
+}
+.gwv2 .gw-fp__stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.gwv2 .gw-fp__scaler {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 890px;
+  height: 600px;
+  transform-origin: 0 0;
+}
+.gwv2 .gw-fp__scaler div {
+  box-sizing: border-box;
+}
+/* --p (set on the root) is 0 for the flat plan, 1 for the room. Each piece
+   rises once --p passes its own --d, so the room stands up in a wave. */
+.gwv2 .gw-fp__root > div {
+  --d: 0;
+  --a: clamp(0, (var(--p) - var(--d)) * 3.4, 1);
+  --l: calc(0.035 + 0.965 * var(--a) * var(--a) * (3 - 2 * var(--a)));
+}
+
+/* Seating section: 2D floor plan wiping into the same layout in 3D
+   (LayoutSwapTrigger). One 10s loop: 2D holds, a gold line sweeps left to
+   right revealing 3D, 3D holds, then it fades back to 2D. Held paused on the
+   2D frame until it is on screen, like the stack loop above. */
+.gwv2 .gw-layout-swap {
+  --swap: 10s;
+  position: relative;
+  border: 1px solid rgb(var(--gw-ink-rgb) / 0.14);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 40px 90px -50px rgb(var(--gw-ink-rgb) / 0.55);
+  aspect-ratio: 2000 / 1086;
+}
+.gwv2 .gw-layout-swap__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.gwv2 .gw-layout-swap__3d {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 100% 0 0);
+  animation: gwls_reveal var(--swap) cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.gwv2 .gw-layout-swap__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--gw-gold);
+  box-shadow: 0 0 18px 2px rgb(184 147 95 / 0.55);
+  opacity: 0;
+  animation: gwls_line var(--swap) cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.gwv2 .gw-layout-swap > * { animation-play-state: paused; }
+.gwv2 .gw-layout-swap.is-playing > * { animation-play-state: running; }
+@media (scripting: none) {
+  .gwv2 .gw-layout-swap > * { animation-play-state: running; }
+}
+/* reduced motion: no loop, just the 3D view */
+@media (prefers-reduced-motion: reduce) {
+  .gwv2 .gw-layout-swap > *,
+  .gwv2 .gw-layout-swap.is-playing > * {
+    animation-delay: -6s;
+    animation-play-state: paused;
+  }
+}
+
+@keyframes gwls_reveal {
+  0%, 38% { clip-path: inset(0 100% 0 0); opacity: 1; }
+  52%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+  99%, 100% { clip-path: inset(0 0 0 0); opacity: 0; }
+}
+@keyframes gwls_line {
+  0%, 37% { left: 0; opacity: 0; }
+  39% { left: 0; opacity: 1; }
+  51% { left: 100%; opacity: 1; }
+  53%, 100% { left: 100%; opacity: 0; }
+}
+
+/* Seating section layout. Stacked below 1200px; from 1200px the text column
+   is as wide as its longest bullet, so every bullet stays on one line, and
+   the 2D/3D screenshot takes the rest and runs off the right edge (the
+   section clips it, so the page never scrolls sideways). */
+.gwv2 #layouts {
+  overflow-x: clip;
+}
+/* below 1200px, stack: text on top (each bullet on one line wherever the
+   column is wide enough), screenshot full width underneath. Overrides the
+   861px+ [data-layout-grid] split near the top of this file. */
+@media (max-width: 1199.98px) {
+  .gwv2 .gw-layouts-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .gwv2 .gw-layouts-grid > div:first-child {
+    max-width: 640px;
+  }
+}
+@media (min-width: 1200px) {
+  .gwv2 .gw-layouts-grid {
+    /* beats the 861px+ [data-layout-grid] split near the top of this file */
+    grid-template-columns: max-content minmax(0, 1fr) !important;
+  }
+  .gwv2 .gw-layouts-grid {
+    gap: 48px !important;
+  }
+  /* a touch smaller than the stacked size so the longest bullet still fits
+     on one line in a narrower column, leaving more room for the screenshot */
+  .gwv2 .gw-layouts-grid li {
+    white-space: nowrap;
+    font-size: 14.5px !important;
+  }
+  .gwv2 .gw-layouts-grid > div:first-child {
+    max-width: 515px;
+  }
+  .gwv2 .gw-layouts-grid .gw-layout-swap {
+    width: min(60vw, 1100px);
+  }
 }

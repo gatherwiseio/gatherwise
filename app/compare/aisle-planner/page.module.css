@@ -19,7 +19,7 @@
   --gw-gutter: clamp(20px, 5vw, 72px);
   --gw-section-y: clamp(56px, 7vw, 100px);
 
-  font-family: var(--font-karla), Helvetica, Arial, sans-serif;
+  font-family: var(--font-dm-sans), "DM Sans", Helvetica, Arial, sans-serif;
   color: var(--gw-ink);
   background: var(--gw-cream);
   overflow-x: hidden;
