@@ -23,9 +23,9 @@ export default function LayoutSwapTrigger() {
     if (!box) return;
     const img3d = box.querySelector<HTMLImageElement>(".gw-layout-swap__3d");
 
-    // The 3D shot starts fully clipped, which browsers treat as not visible,
-    // so loading="lazy" alone would never fetch it. Ask for it once the figure
-    // is within 800px, and don't play the wipe until it has decoded.
+    // The 3D shot starts fully off to the side, which browsers treat as not
+    // visible, so loading="lazy" alone would never fetch it. Ask for it once
+    // the figure is within 800px, and don't play the wipe until it has decoded.
     let ready = !img3d || img3d.complete;
     let wantPlay = false;
     let disposed = false;

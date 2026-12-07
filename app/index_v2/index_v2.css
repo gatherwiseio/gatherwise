@@ -862,15 +862,25 @@
   line-height: 1.7;
   color: var(--gw-muted);
   margin: 0 0 16px;
+  max-width: 30em;
+  text-wrap: pretty;
 }
 
+/* both buttons on one row; on phones they stack full width */
 .gw-cta__actions {
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
   flex: 0 0 auto;
-  min-width: 220px;
+}
+
+@media (max-width: 520px) {
+  .gw-cta__actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
 }
 
 .gw-cta__fine {
@@ -2151,11 +2161,18 @@
 }
 
 /* Seating section: 2D floor plan wiping into the same layout in 3D
-   (LayoutSwapTrigger). One 10s loop: 2D holds, a gold line sweeps left to
-   right revealing 3D, 3D holds, then it fades back to 2D. Held paused on the
-   2D frame until it is on screen, like the stack loop above. */
+   (LayoutSwapTrigger). One 6s loop: 2D holds ~1.2s, a gold line sweeps left
+   to right revealing 3D (~0.9s), 3D holds ~3s, then it fades back to 2D. Held
+   on the 2D frame until it is on screen, and rewound to 2D each time it
+   scrolls back into view.
+
+   Transforms only, so the GPU moves two already-painted layers instead of
+   repainting a large image (an earlier clip-path version flickered). The mask
+   slides in from the left while the 3D shot inside it slides the opposite way
+   by the same amount, so the shot stays put and only the edge travels; the
+   gold line rides that edge. */
 .gwv2 .gw-layout-swap {
-  --swap: 10s;
+  --swap: 6s;
   position: relative;
   border: 1px solid rgb(var(--gw-ink-rgb) / 0.14);
   border-radius: 4px;
@@ -2169,48 +2186,66 @@
   width: 100%;
   height: 100%;
 }
+.gwv2 .gw-layout-swap__mask,
+.gwv2 .gw-layout-swap__line {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform: translateX(-100%);
+  will-change: transform, opacity;
+  animation: gwls_mask var(--swap) cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
 .gwv2 .gw-layout-swap__3d {
   position: absolute;
   inset: 0;
-  clip-path: inset(0 100% 0 0);
-  animation: gwls_reveal var(--swap) cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  transform: translateX(100%);
+  will-change: transform;
+  animation: gwls_counter var(--swap) cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 .gwv2 .gw-layout-swap__line {
+  overflow: visible;
+  opacity: 0;
+  animation-name: gwls_line;
+}
+.gwv2 .gw-layout-swap__line::after {
+  content: "";
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 0;
+  right: -1px;
   width: 2px;
-  margin-left: -1px;
   background: var(--gw-gold);
   box-shadow: 0 0 18px 2px rgb(184 147 95 / 0.55);
-  opacity: 0;
-  animation: gwls_line var(--swap) cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
-.gwv2 .gw-layout-swap > * { animation-play-state: paused; }
-.gwv2 .gw-layout-swap.is-playing > * { animation-play-state: running; }
+
+.gwv2 .gw-layout-swap * { animation-play-state: paused; }
+.gwv2 .gw-layout-swap.is-playing * { animation-play-state: running; }
 @media (scripting: none) {
-  .gwv2 .gw-layout-swap > * { animation-play-state: running; }
+  .gwv2 .gw-layout-swap * { animation-play-state: running; }
 }
 /* reduced motion: no loop, just the 3D view */
 @media (prefers-reduced-motion: reduce) {
-  .gwv2 .gw-layout-swap > *,
-  .gwv2 .gw-layout-swap.is-playing > * {
-    animation-delay: -6s;
+  .gwv2 .gw-layout-swap *,
+  .gwv2 .gw-layout-swap.is-playing * {
+    animation-delay: -3s;
     animation-play-state: paused;
   }
 }
 
-@keyframes gwls_reveal {
-  0%, 38% { clip-path: inset(0 100% 0 0); opacity: 1; }
-  52%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
-  99%, 100% { clip-path: inset(0 0 0 0); opacity: 0; }
+@keyframes gwls_mask {
+  0%, 20% { transform: translateX(-100%); opacity: 1; }
+  35%, 88% { transform: translateX(0); opacity: 1; }
+  97%, 100% { transform: translateX(0); opacity: 0; }
+}
+@keyframes gwls_counter {
+  0%, 20% { transform: translateX(100%); }
+  35%, 100% { transform: translateX(0); }
 }
 @keyframes gwls_line {
-  0%, 37% { left: 0; opacity: 0; }
-  39% { left: 0; opacity: 1; }
-  51% { left: 100%; opacity: 1; }
-  53%, 100% { left: 100%; opacity: 0; }
+  0%, 19% { transform: translateX(-100%); opacity: 0; }
+  20% { transform: translateX(-100%); opacity: 1; }
+  35% { transform: translateX(0); opacity: 1; }
+  38%, 100% { transform: translateX(0); opacity: 0; }
 }
 
 /* Seating section layout. Stacked below 1200px; from 1200px the text column
@@ -2251,4 +2286,118 @@
   .gwv2 .gw-layouts-grid .gw-layout-swap {
     width: min(60vw, 1100px);
   }
+}
+
+/* Founders with planners at WeddingMBA, just above the closing CTA. Text on
+   the left, photos on the right (team shot across the top, two booth shots
+   under it); stacked on smaller screens. */
+.gwv2 .gw-mba {
+  padding: 0 var(--gw-gutter) var(--gw-section-y);
+}
+.gwv2 .gw-mba__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  gap: clamp(32px, 4vw, 60px);
+  align-items: center;
+}
+.gwv2 .gw-mba__copy {
+  max-width: 640px;
+}
+.gwv2 .gw-mba__text {
+  font-size: 17.5px;
+  line-height: 1.7;
+  color: var(--gw-muted);
+  margin: 20px 0 0;
+  text-wrap: pretty;
+}
+/* Four photos in a fixed box: the team shot across the top left, two booth
+   shots under it, and the founders shot tall on the right. Side by side with the
+   text, the box takes the text column's height (the grid is positioned
+   inside it, so the photos never make the section taller); stacked, it
+   keeps a 16:10 shape. */
+.gwv2 .gw-mba__photos {
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+.gwv2 .gw-mba__grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.gwv2 .gw-mba__grid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.gwv2 .gw-mba__grid .gw-mba__founders {
+  grid-column: 3;
+  grid-row: 1 / -1;
+  object-position: 50% 30%;
+}
+.gwv2 .gw-mba__grid .gw-mba__team {
+  grid-column: 1 / 3;
+  object-position: 50% 40%;
+}
+@media (min-width: 1000px) {
+  .gwv2 .gw-mba__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  /* match the text block's height instead of a fixed shape */
+  .gwv2 .gw-mba__photos {
+    aspect-ratio: auto;
+    min-height: 320px;
+  }
+}
+
+/* Rows of three (the timeline wins, the "also in every event" trio, the
+   pricing plans) used to auto-wrap, which on tablets left two on top and one
+   alone with an empty gap beside it. Now they are either three across or one
+   per row, never 2 + 1. */
+.gwv2 .gw-trio {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 900px) {
+  .gwv2 .gw-trio {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* the short "also in every event" items fit three across on tablets too */
+@media (min-width: 640px) {
+  .gwv2 .gw-trio--small {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.gwv2 .gw-plans {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 560px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+@media (min-width: 1000px) {
+  .gwv2 .gw-plans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: none;
+  }
+}
+
+/* Timeline section: Vimeo player (background mode: muted, looping, no controls) */
+.gwv2 .gw-timeline-vimeo {
+  position: relative;
+  aspect-ratio: 1920 / 1085;
+  background: #f6efe0;
+}
+.gwv2 .gw-timeline-vimeo__player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
 }

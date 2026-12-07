@@ -141,7 +141,7 @@ export default function FeaturePage({
       </main>
 
       <footer className={styles.footer}>
-        <span>© 2026 Gatherwise. Feature availability as of mid-2026.</span>
+        <span>© <span data-current-year="">{new Date().getFullYear()}</span> Gatherwise. Feature availability as of mid-2026.</span>
         <span>
           Effortless event planning starts here.{" "}
           <a href="#cookie-settings" style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 3 }}>

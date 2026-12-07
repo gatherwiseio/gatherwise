@@ -523,7 +523,7 @@ export default function Page() {
 
       <footer className={styles.footer}>
         <span>
-          © 2026 Gatherwise. Aisle Planner is a trademark of its respective
+          © <span data-current-year="">{new Date().getFullYear()}</span> Gatherwise. Aisle Planner is a trademark of its respective
           owner; comparison based on publicly available information.
         </span>
         <span>

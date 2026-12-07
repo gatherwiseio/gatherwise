@@ -509,7 +509,7 @@ export default function Page() {
 
       <footer className={styles.footer}>
         <span>
-          © 2026 Gatherwise. Planning Pod is a trademark of its respective
+          © <span data-current-year="">{new Date().getFullYear()}</span> Gatherwise. Planning Pod is a trademark of its respective
           owner; comparison based on publicly available information.
         </span>
         <span>

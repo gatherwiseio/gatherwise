@@ -1,55 +1,103 @@
 "use client";
 
 /**
- * Holds the timeline screencast on its poster frame until the top third of the
- * video has scrolled into view, then plays it from the start and loops. The
- * markup carries no `autoplay`, so this is the only thing that starts it —
- * a visitor who never scrolls that far never sees it move, and never pays for
- * decoding it.
+ * Drives the timeline section's Vimeo video (an iframe in background mode:
+ * muted, looping, no controls), server-rendered inside PAGE_HTML with its URL
+ * in data-src.
  *
- * Off screen it pauses (the browser already handles the hidden-tab case for
- * media). Scrolling back to it plays from the beginning again. Under prefers-reduced-motion it never starts, so
- * the poster frame is what a visitor gets — this component owns that decision
- * now that the markup carries no autoplay of its own.
+ *  - Loads it only when the section is within 600px of the viewport, so a
+ *    visitor who never scrolls that far never downloads the player.
+ *  - Plays it from the start each time the top third of it scrolls into view,
+ *    and pauses it off screen or while the tab is hidden (watchActivation,
+ *    shared with the other motion pieces — see scrollActivation.ts).
+ *  - Under prefers-reduced-motion it loads but stays paused.
  *
- * The scroll gate is watchActivation, shared with the other motion pieces, so
- * a tab left idle and returned to re-evaluates the geometry rather than
- * replaying a stale observer entry — see scrollActivation.ts.
- *
- * Renders nothing. The <video> itself is server-rendered inside PAGE_HTML.
+ * Talks to the player with Vimeo's postMessage API directly, so player.js
+ * isn't needed. Renders nothing.
  */
 
 import { useEffect } from "react";
 
 import { watchActivation } from "./scrollActivation";
 
+const ORIGIN = "https://player.vimeo.com";
 // how much of the video has to be showing, measured down from its top edge
 const REVEAL = 1 / 3;
 
 export default function TimelineVideoTrigger() {
   useEffect(() => {
-    const video = document.querySelector<HTMLVideoElement>(
-      "video[data-scroll-play]",
+    const frame = document.querySelector<HTMLIFrameElement>(
+      "iframe[data-vimeo-timeline]",
     );
-    if (!video) return;
+    const box = frame?.closest<HTMLElement>(".gw-timeline-vimeo");
+    if (!frame || !box) return;
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    return watchActivation(
-      video,
-      (active, fresh) => {
-        if (!active || reduceMotion.matches) {
-          video.pause();
-          return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let ready = false;
+    let active = false;
+    let restart = false;
+
+    const send = (method: string, value?: unknown) =>
+      frame.contentWindow?.postMessage(
+        JSON.stringify(value === undefined ? { method } : { method, value }),
+        ORIGIN,
+      );
+
+    const apply = () => {
+      if (!ready) return;
+      if (active && !reduce) {
+        if (restart) {
+          send("setCurrentTime", 0);
+          restart = false;
         }
-        // each visit plays from the start
-        if (fresh) video.currentTime = 0;
-        // play() rejects if the browser declines (a muted inline video is
-        // normally allowed, but low-power mode can still refuse) — nothing to
-        // recover, the poster simply stays put.
-        void video.play().catch(() => {});
+        send("play");
+      } else {
+        send("pause");
+      }
+    };
+
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== ORIGIN || e.source !== frame.contentWindow) return;
+      let data: { event?: string };
+      try {
+        data = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
+      } catch {
+        return;
+      }
+      if (data.event === "ready") {
+        ready = true;
+        apply();
+      }
+    };
+    window.addEventListener("message", onMessage);
+
+    // load the player once the section is close
+    const near = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((en) => en.isIntersecting)) return;
+        near.disconnect();
+        if (frame.dataset.src) frame.src = frame.dataset.src;
+      },
+      { rootMargin: "600px 0px" },
+    );
+    near.observe(box);
+
+    const unwatch = watchActivation(
+      box,
+      (isActive, fresh) => {
+        active = isActive;
+        if (fresh) restart = true;
+        apply();
       },
       REVEAL,
     );
+
+    return () => {
+      window.removeEventListener("message", onMessage);
+      near.disconnect();
+      unwatch();
+    };
   }, []);
 
   return null;

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DM_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import Analytics from "./analytics";
+import CurrentYear from "./CurrentYear";
 
 // DM Sans is a variable font, so one file covers every weight
 const dmSans = DM_Sans({
@@ -27,7 +28,11 @@ export const metadata: Metadata = {
   description:
     "The all-in-one event planning and CRM software built for event and wedding planners — manage timelines, vendors, invoices, and clients in one place. Start free.",
   icons: {
-    icon: "/favicon.png",
+    // ?v=2: the brown-square version; the query makes browsers drop the
+    // cached old icon
+    icon: "/favicon.png?v=2",
+    // home-screen icon on iPhone/iPad (app/apple-icon.png, 180×180)
+    apple: "/apple-icon.png",
   },
   verification: {
     other: {
@@ -55,6 +60,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-background text-foreground" suppressHydrationWarning>
         <Analytics />
         {children}
+        <CurrentYear />
       </body>
     </html>
   );

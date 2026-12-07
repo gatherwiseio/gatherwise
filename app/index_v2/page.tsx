@@ -218,12 +218,14 @@ const PAGE_HTML = `
         <p style="margin: 28px 0 0"><a class="gw-btn gw-btn--link" href="${SIGNUP}">Try it free</a></p>
       </div>
       <figure style="margin: 0">
-        <!-- 2D plan, then a wipe into the same layout in 3D. Paused on the 2D
-             frame until LayoutSwapTrigger sees it on screen; replays from the
-             2D plan each time it scrolls back into view. -->
+        <!-- 2D plan, then a wipe into the same layout in 3D, on a 6s loop.
+             LayoutSwapTrigger starts it once on screen and replays it from
+             the 2D plan each time it scrolls back into view. -->
         <div class="gw-layout-swap" data-layout-swap="">
           <img class="gw-layout-swap__img" loading="lazy" decoding="async" src="/index_v2/layout-2d.webp" width="2000" height="1086" alt="A Gatherwise floor plan in 2D: an uploaded venue plan with ceremony rows, round and serpentine guest tables, dance floor, bars and a food truck, with options to upload a floor plan or browse the floor plan library.">
-          <img class="gw-layout-swap__img gw-layout-swap__3d" loading="lazy" decoding="async" src="/index_v2/layout-3d.webp" width="2000" height="1086" alt="The same event layout switched to 3D view: the venue, ceremony seating, tables, dance floor and tents shown in a 3D model with views for walk, tour, lighting and guest names.">
+          <div class="gw-layout-swap__mask">
+            <img class="gw-layout-swap__img gw-layout-swap__3d" loading="lazy" decoding="async" src="/index_v2/layout-3d.webp" width="2000" height="1086" alt="The same event layout switched to 3D view: the venue, ceremony seating, tables, dance floor and tents shown in a 3D model with views for walk, tour, lighting and guest names.">
+          </div>
           <span class="gw-layout-swap__line" aria-hidden="true"></span>
         </div>
       </figure>
@@ -361,7 +363,7 @@ const PAGE_HTML = `
 
       <div style="margin: clamp(40px, 5vw, 64px) 0 0; padding-top: clamp(28px, 3vw, 36px); border-top: 1px solid rgb(var(--gw-ink-rgb) / 0.12)">
         <p class="gw-eyebrow" style="margin: 0 0 20px">Also in every event</p>
-        <div style="display: grid; gap: 26px 30px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))">
+        <div class="gw-trio gw-trio--small" style="display: grid; gap: 26px 30px">
           <div>
             <h3 style="font-family: var(--gw-font-display); font-size: 22px; font-weight: 500; margin: 0 0 8px; color: var(--gw-ink)">Guest management</h3>
             <p style="font-size: 15px; line-height: 1.65; color: var(--gw-muted); margin: 0">Guest lists, RSVPs and meal choices that feed straight into seating.</p>
@@ -389,18 +391,17 @@ const PAGE_HTML = `
       </div>
 
       <figure style="margin: clamp(32px, 4vw, 52px) 0 0">
-        <div class="gw-timeline-frame">
-          <img class="gw-timeline-img" loading="lazy" decoding="async" src="/index_v2/timeline.webp" width="2000" height="1085" alt="A multi-day event timeline in Gatherwise — timed items with locations, notes and photos, each tagged with the client team, vendors and guests responsible, plus bulk assign, shift time and delete.">
-          <!-- The screencast is kept in the repo (public/index_v2/timeline.mp4 and
-               timeline-poster.jpg) to swap back in; TimelineVideoTrigger does
-               nothing while there is no video[data-scroll-play] on the page:
-          <video class="gw-timeline-video" data-scroll-play muted loop playsinline preload="metadata" poster="/index_v2/timeline-poster.jpg" width="1600" height="902" aria-label="A day-of wedding timeline in Gatherwise — drag-and-drop timed items tagged with the client team, vendors and guests.">
-            <source src="/index_v2/timeline.mp4" type="video/mp4">
-          </video> -->
+        <div class="gw-timeline-frame gw-timeline-vimeo">
+          <!-- Vimeo in background mode: muted, looping, no controls. dnt=1 keeps
+               Vimeo from setting tracking cookies. TimelineVideoTrigger sets
+               src as the section approaches, then plays it from the start
+               whenever it scrolls into view and pauses it off screen.
+               (The older screencast is still in public/index_v2/timeline.mp4.) -->
+          <iframe class="gw-timeline-vimeo__player" data-vimeo-timeline="" data-src="https://player.vimeo.com/video/1253230178?background=1&amp;dnt=1&amp;autopause=0" title="Gatherwise timeline walkthrough: building a multi-day event timeline with times, locations and assigned vendors, guests and client team" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1"></iframe>
         </div>
       </figure>
 
-      <div style="display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: clamp(32px, 4vw, 48px) 0 0; background: rgb(var(--gw-ink-rgb) / 0.15)">
+      <div class="gw-trio" style="display: grid; gap: 1px; margin: clamp(32px, 4vw, 48px) 0 0; background: rgb(var(--gw-ink-rgb) / 0.15)">
         <div class="gw-win">
           <div class="gw-win__number" aria-hidden="true">01</div>
           <h3 class="gw-win__title">Share a live link or a PDF</h3>
@@ -681,7 +682,7 @@ const PAGE_HTML = `
         <p style="font-family: var(--gw-font-display); font-size: clamp(22px, 2.4vw, 28px); line-height: 1.3; color: var(--gw-ink); margin: 22px 0 0">Every plan includes the full feature set. The tiers change how much you can run at once — and Elite adds per-tab permissions for clients and team members.</p>
       </div>
 
-      <div style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(272px, 1fr)); margin: clamp(30px, 4vw, 44px) 0 0; align-items: stretch">
+      <div class="gw-plans" style="display: grid; gap: 20px; margin: clamp(30px, 4vw, 44px) 0 0; align-items: stretch">
 
         <div style="background: var(--gw-cream); border: 1px solid rgb(var(--gw-ink-rgb) / 0.1); border-radius: 12px; padding: clamp(26px, 2.8vw, 34px); display: flex; flex-direction: column; gap: 20px">
           <div>
@@ -827,6 +828,25 @@ const PAGE_HTML = `
     </div>
   </section>
 
+  <!-- founders with planners at WeddingMBA -->
+  <section id="weddingmba" class="gw-mba">
+    <div class="gw-mba__inner">
+      <div class="gw-mba__copy">
+        <p class="gw-eyebrow" style="margin: 0 0 18px">WeddingMBA 2026 &middot; Las Vegas</p>
+        <h2 class="gw-heading gw-heading--section">Built with <span class="gw-heading__accent">planners</span>, not just for them.</h2>
+        <p class="gw-mba__text">Our founders, Alex and Stephanie, spend their time with planners, on the floor at WeddingMBA in Las Vegas and in conversations all year, and turn what they hear into the features we build next. A lot of what&rsquo;s in Gatherwise today started as a planner saying &ldquo;I wish it could&hellip;&rdquo;</p>
+      </div>
+      <div class="gw-mba__photos">
+        <div class="gw-mba__grid">
+          <img class="gw-mba__team" loading="lazy" decoding="async" src="/index_v2/weddingmba/team.webp" width="1600" height="1031" alt="Alex and Stephanie with planners at the Gatherwise booth at WeddingMBA 2026 in Las Vegas.">
+          <img loading="lazy" decoding="async" src="/index_v2/weddingmba/booth-demo.webp" width="900" height="900" alt="Alex giving planners a Gatherwise demo at the WeddingMBA 2026 booth.">
+          <img loading="lazy" decoding="async" src="/index_v2/weddingmba/booth-chat.webp" width="900" height="900" alt="Stephanie talking with a planner beside a Gatherwise demo screen at WeddingMBA 2026.">
+          <img class="gw-mba__founders" loading="lazy" decoding="async" src="/index_v2/weddingmba/founders.webp" width="1000" height="895" alt="Gatherwise founders Alex Lee and Stephanie Chang in front of the WeddingMBA 2026 backdrop, wearing exhibitor badges.">
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- closing CTA -->
   <section class="gw-cta">
     <div class="gw-cta__inner">
@@ -891,7 +911,7 @@ const PAGE_HTML = `
     </nav>
   </div>
   <div class="gw-footer">
-    <span>© 2026 Gatherwise, Inc.</span>
+    <span>© <span data-current-year="">${new Date().getFullYear()}</span> Gatherwise, Inc.</span>
     <div class="gw-footer__end">
       <span>Built for event and wedding planners.</span>
       <span class="gw-social">

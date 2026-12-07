@@ -393,7 +393,7 @@ export default function Page() {
       </main>
 
       <footer className={styles.footer}>
-        <span>© 2026 Gatherwise, Inc.</span>
+        <span>© <span data-current-year="">{new Date().getFullYear()}</span> Gatherwise, Inc.</span>
         <span>
           <a href={PRIVACY} style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 3 }}>
             Privacy

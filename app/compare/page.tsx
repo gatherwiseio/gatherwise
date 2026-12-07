@@ -107,7 +107,7 @@ export default function Page() {
 
       <footer className={styles.footer}>
         <span>
-          © 2026 Gatherwise. All competitor names are trademarks of their
+          © <span data-current-year="">{new Date().getFullYear()}</span> Gatherwise. All competitor names are trademarks of their
           respective owners; comparisons based on publicly available
           information.
         </span>
