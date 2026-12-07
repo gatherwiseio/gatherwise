@@ -2153,7 +2153,18 @@
   box-sizing: border-box;
 }
 /* --p (set on the root) is 0 for the flat plan, 1 for the room. Each piece
-   rises once --p passes its own --d, so the room stands up in a wave. */
+   rises once --p passes its own --d, so the room stands up in a wave.
+
+   No flicker: while pieces are still nearly flat their layers would sit
+   fractions of a pixel apart, and as the camera tilts the browser keeps
+   changing its mind about which is on top. So every layer also gets its
+   height's rank (0 = the floor) times --gap, fading out as the piece rises:
+   neighbours always stay at least --gap apart, and the flat plan and the
+   finished room are unchanged. Upright panels (chair legs and backs) grow
+   with the piece too, so they never poke through the floor. */
+.gwv2 .gw-fp__root {
+  --gap: 0.25px;
+}
 .gwv2 .gw-fp__root > div {
   --d: 0;
   --a: clamp(0, (var(--p) - var(--d)) * 3.4, 1);
