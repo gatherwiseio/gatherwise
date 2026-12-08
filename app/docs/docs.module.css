@@ -41,19 +41,25 @@
 
 .brand {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 12px;
 }
 
-.brandName {
-  font-family: var(--font-cormorant), Georgia, serif;
-  font-size: 26px;
-  font-weight: 600;
-  color: var(--gw-ink);
+.brandLogo {
+  display: block;
+  flex: none;
 }
 
-.brandAccent {
-  color: var(--gw-gold);
+.brandLogo img {
+  display: block;
+  width: 168px;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .brandLogo img {
+    width: 136px;
+  }
 }
 
 .brandDocs {
