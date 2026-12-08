@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
+import { getAllArticles } from "./docs/docs-data";
 
 // Canonical marketing domain (apex, served by Vercel). The Bubble app on
 // app.gatherwise.io is a separate property with its own sitemap.
@@ -40,13 +41,22 @@ function collectRoutes(dir: string): { route: string; lastModified: Date }[] {
   return out;
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return collectRoutes(APP_DIR)
-    .sort((a, b) => a.route.localeCompare(b.route))
-    .map(({ route, lastModified }) => ({
-      url: `${BASE_URL}${route}`,
-      lastModified,
-      changeFrequency: route === "/" ? "weekly" : "monthly",
-      priority: route === "/" ? 1 : 0.8,
-    }));
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const pages: MetadataRoute.Sitemap = collectRoutes(APP_DIR).map(({ route, lastModified }) => ({
+    url: `${BASE_URL}${route}`,
+    lastModified,
+    changeFrequency: route === "/" ? "weekly" : "monthly",
+    priority: route === "/" ? 1 : 0.8,
+  }));
+
+  // /docs/[slug] is a dynamic segment, so collectRoutes skips it; list the
+  // articles from the same source the pages render from.
+  const docs: MetadataRoute.Sitemap = (await getAllArticles()).map((a) => ({
+    url: `${BASE_URL}/docs/${a.slug}`,
+    lastModified: a.modified,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...pages, ...docs].sort((a, b) => a.url.localeCompare(b.url));
 }

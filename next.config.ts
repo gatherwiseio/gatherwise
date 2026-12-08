@@ -15,9 +15,13 @@ const nextConfig: NextConfig = {
   // answer on the app subdomain. Query strings are forwarded automatically.
   async redirects() {
     return [
-      { source: "/docs", destination: `${APP}/docs`, statusCode: 301 },
-      // preserve any deep-link path segments under /docs
-      { source: "/docs/:path*", destination: `${APP}/docs/:path*`, statusCode: 301 },
+      // /docs is served here now (app/docs, content pulled from Bubble). The
+      // one article Bubble has no slug for keeps its old id URL as a redirect.
+      {
+        source: "/docs/1795535642578x305501544187332350",
+        destination: "/docs/events-list-and-calendar-views",
+        statusCode: 301,
+      },
       { source: "/legal", destination: `${APP}/legal`, statusCode: 301 },
       { source: "/privacypolicy", destination: `${APP}/privacypolicy`, statusCode: 301 },
       // per-event pages moved to the app subdomain; preserve id + nested paths

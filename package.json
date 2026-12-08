@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "docs:sync": "node scripts/sync-docs.mjs",
     "consent:version": "node scripts/consent-version.mjs",
     "postinstall": "node scripts/consent-version.mjs",
     "predev": "node scripts/consent-version.mjs",
