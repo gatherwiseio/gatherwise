@@ -1,4 +1,4 @@
-import Image from "next/image";
+import GatherwiseLogo from "../GatherwiseLogo";
 import Link from "next/link";
 import { Cormorant_Garamond } from "next/font/google";
 import { SECTIONS, type DocArticle } from "./docs-data";
@@ -10,10 +10,6 @@ const cormorant = Cormorant_Garamond({
   weight: ["500", "600"],
   display: "swap",
 });
-
-// Same wordmark the homepage header uses (app/index_v2/page.tsx).
-const LOGO =
-  "https://5e364458276059f98e6f71fb28ad5255.cdn.bubble.io/f1715799780276x587257126953273300/logo-no-background.png";
 
 // Header + sidebar shared by /docs and /docs/[slug]. A server component that
 // takes the active slug (rather than a layout reading the pathname) so the
@@ -59,9 +55,7 @@ export default function DocsShell({
     <div className={`${cormorant.variable} ${styles.page}`}>
       <header className={styles.header}>
         <div className={styles.brand}>
-          <Link href="/" className={styles.brandLogo}>
-            <Image src={LOGO} alt="Gatherwise" width={1500} height={178} priority />
-          </Link>
+          <GatherwiseLogo className={styles.brandLogo} />
           <Link href="/docs" className={styles.brandDocs}>
             Docs
           </Link>

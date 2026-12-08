@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import GatherwiseLogo from "../GatherwiseLogo";
 import Link from "next/link";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import styles from "./page.module.css";
@@ -130,9 +131,7 @@ export default function Page() {
     <div className={`${cormorant.variable} ${dmSans.variable} ${styles.page}`}>
       <header className={styles.header}>
         <div className={styles.brand}>
-          <Link href="/" className={styles.brandName}>
-            Gatherwise
-          </Link>
+          <GatherwiseLogo />
           <span className={styles.brandTag}>Legal</span>
         </div>
         <nav className={styles.nav}>

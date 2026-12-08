@@ -60,24 +60,28 @@
   box-shadow: 0 0 18px 2px rgb(184 147 95 / 0.55);
 }
 
-.swap * {
+/* Paused until LayoutSwap.tsx adds .playing. These must outrank the
+   `animation` shorthands above (which reset play-state to running): if the
+   3D shot kept running while the mask was paused, the two would drift apart
+   and the 3D view would slide sideways during the wipe. */
+.swap :is(.mask, .line, .img3d) {
   animation-play-state: paused;
 }
 
-.swap.playing * {
+.swap.playing :is(.mask, .line, .img3d) {
   animation-play-state: running;
 }
 
 @media (scripting: none) {
-  .swap * {
+  .swap :is(.mask, .line, .img3d) {
     animation-play-state: running;
   }
 }
 
 /* reduced motion: no loop, just the 3D view */
 @media (prefers-reduced-motion: reduce) {
-  .swap *,
-  .swap.playing * {
+  .swap :is(.mask, .line, .img3d),
+  .swap.playing :is(.mask, .line, .img3d) {
     animation-delay: -3s;
     animation-play-state: paused;
   }
