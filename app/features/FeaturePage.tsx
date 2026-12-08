@@ -28,6 +28,8 @@ export type FeaturePageProps = {
   intro: string;
   screenshotSrc: string;
   screenshotAlt: string;
+  /** Replaces the screenshot in the hero panel (e.g. an animation). */
+  heroMedia?: React.ReactNode;
   details: FeatureDetail[];
 };
 
@@ -41,6 +43,7 @@ export default function FeaturePage({
   intro,
   screenshotSrc,
   screenshotAlt,
+  heroMedia,
   details,
 }: FeaturePageProps) {
   return (
@@ -94,7 +97,7 @@ export default function FeaturePage({
               </div>
             </div>
             <div className={styles.heroPanel}>
-              <img src={screenshotSrc} alt={screenshotAlt} />
+              {heroMedia ?? <img src={screenshotSrc} alt={screenshotAlt} />}
             </div>
           </div>
         </section>
