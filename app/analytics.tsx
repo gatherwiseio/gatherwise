@@ -192,13 +192,17 @@ function storedAdParams(): Record<string, string> {
   }
 }
 
-// "Book a demo" links (Calendly). A click counts as an OpenAI
-// appointment_scheduled conversion ("Demo call click" in Ads Manager). The
-// booking itself happens on calendly.com, so this measures intent, not a
-// confirmed call.
+// "Book a demo" links (Calendly, or the Gatherwise booking page at
+// app.gatherwise.io/book). A click counts as an OpenAI appointment_scheduled
+// conversion ("Demo call click" in Ads Manager). The booking itself happens on
+// the booking page, so this measures intent, not a confirmed call.
 function isDemoLink(a: HTMLAnchorElement) {
   try {
-    return new URL(a.href).hostname.endsWith("calendly.com");
+    const u = new URL(a.href);
+    return (
+      u.hostname.endsWith("calendly.com") ||
+      (u.hostname === "app.gatherwise.io" && u.pathname.startsWith("/book"))
+    );
   } catch {
     return false;
   }
