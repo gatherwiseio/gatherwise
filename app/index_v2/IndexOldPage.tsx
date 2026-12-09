@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 // Signup CTAs route to the signup entry point; "Log In" goes to plain /login.
 const SIGNUP = "https://app.gatherwise.io/login?m=signup";
 const LOGIN = "https://app.gatherwise.io/login";
-const DEMO = "https://calendly.com/alex-gatherwise/30min";
+const DEMO = "https://app.gatherwise.io/book?host=alex&type=gatherwise-demo";
 const CONTACT_EMAIL = "mailto:hello@gatherwise.io";
 const SUPPORT_EMAIL = "mailto:support@gatherwise.io";
 // Legal pages will live on the app subdomain. These paths are placeholders and

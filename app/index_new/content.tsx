@@ -8,14 +8,16 @@ import { STACK_ANIMATION_HTML } from "../index_v2/stackAnimation";
 // ---- Links -------------------------------------------------------------------
 export const SIGNUP = "https://app.gatherwise.io/login?m=signup";
 export const LOGIN = "https://app.gatherwise.io/login";
+// Shared by the compare and feature pages; the homepage uses HOME_DEMO.
 export const DEMO = "https://calendly.com/alex-gatherwise/30min";
+const HOME_DEMO = "https://app.gatherwise.io/book?host=alex&type=gatherwise-demo";
 // Legal pages will live on the app subdomain.
 const PRIVACY = "https://app.gatherwise.io/legal?tab=privacy";
 const TERMS = "https://app.gatherwise.io/legal?tab=terms";
 const APPSTORE = "https://apps.apple.com/us/app/gatherwise/id6755325275";
 const LOGO = "https://5e364458276059f98e6f71fb28ad5255.cdn.bubble.io/f1715799780276x587257126953273300/logo-no-background.png";
 
-const demo = (label: string): Link => ({ label, href: DEMO, external: true });
+const demo = (label: string): Link => ({ label, href: HOME_DEMO, external: true });
 const signup = (label: string): Link => ({ label, href: SIGNUP });
 
 // ---- Header ------------------------------------------------------------------
