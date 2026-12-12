@@ -68,7 +68,16 @@ export function watchActivation(
 
   window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", schedule);
-  window.addEventListener("pageshow", emit);
+  // after a back/forward visit the browser restores the scroll position a
+  // little after pageshow, sometimes without a scroll event: look again
+  let later: number[] = [];
+  const onShow = () => {
+    emit();
+    later.forEach((t) => window.clearTimeout(t));
+    later = [150, 500, 1200].map((ms) => window.setTimeout(emit, ms));
+  };
+  window.addEventListener("pageshow", onShow);
+  window.addEventListener("load", onShow);
   document.addEventListener("visibilitychange", emit);
 
   const io = new IntersectionObserver(schedule, {
@@ -76,13 +85,15 @@ export function watchActivation(
   });
   io.observe(el);
 
-  emit();
+  onShow();
 
   return () => {
     if (raf) cancelAnimationFrame(raf);
     window.removeEventListener("scroll", schedule);
     window.removeEventListener("resize", schedule);
-    window.removeEventListener("pageshow", emit);
+    window.removeEventListener("pageshow", onShow);
+    window.removeEventListener("load", onShow);
+    later.forEach((t) => window.clearTimeout(t));
     document.removeEventListener("visibilitychange", emit);
     io.disconnect();
   };

@@ -95,7 +95,7 @@ const PAGE_HTML = `
     </a>
     <nav data-desktop-nav="" aria-label="Primary" style="display: flex; align-items: center; gap: 30px">
       <div style="display: flex; align-items: center; gap: 26px; font-size: 14.5px; letter-spacing: 0.01em">
-        <a class="gwv2-navlink" href="#layouts" style="text-decoration: none; color: var(--gw-muted)">Features</a>
+        <a class="gwv2-navlink" href="#sales" style="text-decoration: none; color: var(--gw-muted)">Features</a>
         <a class="gwv2-navlink" href="#pricing" style="text-decoration: none; color: var(--gw-muted)">Pricing</a>
         <a class="gwv2-navlink" href="/compare" style="text-decoration: none; color: var(--gw-muted)">Compare</a>
         <a class="gwv2-navlink" href="${DEMO}" ${EXT} style="text-decoration: none; color: var(--gw-muted)">Book Demo</a>
@@ -114,7 +114,7 @@ const PAGE_HTML = `
         </span>
       </summary>
       <nav data-mobile-nav="" aria-label="Primary mobile" class="gwv2-menu__panel">
-        <a class="gwv2-menu__link" href="#layouts">Features</a>
+        <a class="gwv2-menu__link" href="#sales">Features</a>
         <a class="gwv2-menu__link" href="#pricing">Pricing</a>
         <a class="gwv2-menu__link" href="/compare">Compare</a>
         <a class="gwv2-menu__link" href="${DEMO}" ${EXT}>Book Demo</a>
@@ -131,13 +131,13 @@ const PAGE_HTML = `
   <section class="gw-hero" style="padding: clamp(32px, 4.5vw, 64px) var(--gw-gutter) clamp(48px, 6vw, 84px)">
     <div data-hero-grid="" style="max-width: 1180px; margin: 0 auto; display: grid; gap: clamp(40px, 5vw, 72px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: center">
       <div>
-        <p class="gw-eyebrow" style="margin: 0 0 16px">EVENT PLANNING SOFTWARE FOR EVENT PROS</p>
+        <p class="gw-eyebrow gw-eyebrow--muted" style="margin: 0 0 16px">EVENT PLANNING SOFTWARE FOR EVENT PROS</p>
         <h1 class="gw-heading gw-heading--display"><span class="gw-heading__accent">Effortless</span> event planning starts here.</h1>
         <p style="font-size: 17.5px; line-height: 1.7; color: var(--gw-muted); margin: 24px 0 0; max-width: 30em; text-wrap: pretty">Timelines, vendors, budgets, guest lists, floor plans &amp; layouts, proposals and invoices—organized in one platform built just for planners.</p>
 
         <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 0; max-width: 460px">
           <input id="hero-email" class="gw-input" type="email" placeholder="you@yourstudio.com" autocomplete="email" aria-label="Work email" style="flex: 1 1 220px; min-width: 0; height: 52px; padding: 0 16px; font-family: var(--gw-font-body); font-size: 15.5px; color: var(--gw-ink); background: #fff">
-          <a id="hero-trial-btn" class="gw-btn gw-btn--large" href="${SIGNUP}" style="height: 52px; flex: 0 0 auto">Start free trial</a>
+          <a id="hero-trial-btn" class="gw-btn gw-btn--gold" href="${SIGNUP}" style="height: 52px; padding: 0 30px; flex: 0 0 auto">Start free trial</a>
         </div>
 
         <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin: 16px 0 0">
@@ -146,10 +146,10 @@ const PAGE_HTML = `
         </div>
       </div>
 
-      <figure class="gw-fp">
-        <!-- Poster = the first frame. HeroFloorPlan swaps in the live CSS 3D room once the page is idle. -->
-        <div id="gw-hero-floorplan" class="gw-fp__frame">
-          <img class="gw-fp__poster" src="/index_v2/floorplan/poster.webp" width="1780" height="1200" alt="An event floor plan drawn to scale in Gatherwise, with round guest tables, a head table, dance floor and ceremony arch, rising into a 3D room layout." fetchpriority="high" decoding="async">
+      <figure class="gw-fp gw-loop">
+        <!-- Product loop (public/index_v2/hero-loop/hero.html): leads, proposal, contract, timeline, floor plan in 3D. -->
+        <div class="gw-loop__frame">
+          <iframe src="/index_v2/hero-loop/hero.html?outline=1&amp;tabs=bottom&amp;v=5" title="Gatherwise in action: leads, proposals, contracts, timelines, and floor plans in 3D" loading="eager" scrolling="no" tabindex="-1"></iframe>
         </div>
       </figure>
     </div>
@@ -197,38 +197,6 @@ const PAGE_HTML = `
         <li class="gw-offer__item">${CHECK}Budgets</li>
         <li class="gw-offer__item">${CHECK}Templates</li>
       </ul>
-    </div>
-  </section>
-
-  <!-- beautiful layouts -->
-  <section id="layouts" style="background: #FCFAF5; padding: var(--gw-section-y) var(--gw-gutter)">
-    <div data-layout-grid="" class="gw-layouts-grid" style="max-width: 1180px; margin: 0 auto; display: grid; gap: clamp(32px, 4vw, 60px); align-items: center">
-      <div>
-        <p class="gw-eyebrow" style="margin: 0 0 18px">Seating charts</p>
-        <h2 class="gw-heading gw-heading--section">Seating charts and floor plans <span class="gw-heading__accent">worth sharing</span>.</h2>
-        <p style="font-size: 17.5px; line-height: 1.7; color: var(--gw-muted); margin: 20px 0 0; text-wrap: pretty">Lay out tables against the real room, seat the guest list you already have, and send vendors and clients a clean, modern layout in one click — not a photo of a sketch.</p>
-        <ul style="list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px">
-          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.55; color: var(--gw-ink); text-wrap: balance">${CHECK}Upload your venue&rsquo;s floor plan, or start from our floor plan library</li>
-          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.55; color: var(--gw-ink); text-wrap: balance">${CHECK}Tables and floor plans drawn to the room</li>
-          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.55; color: var(--gw-ink); text-wrap: balance">${CHECK}Switch any 2D floor plan to 3D and take a virtual tour of the room</li>
-          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.55; color: var(--gw-ink); text-wrap: balance">${CHECK}Generate custom objects with AI, like a stage, lounge set or photo booth</li>
-          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.55; color: var(--gw-ink); text-wrap: balance">${CHECK}Seats pulled from your guest list and meal choices</li>
-          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.55; color: var(--gw-ink); text-wrap: balance">${CHECK}Share with vendors and clients in one click</li>
-        </ul>
-        <p style="margin: 28px 0 0"><a class="gw-btn gw-btn--link" href="${SIGNUP}">Try it free</a></p>
-      </div>
-      <figure style="margin: 0">
-        <!-- 2D plan, then a wipe into the same layout in 3D, on a 6s loop.
-             LayoutSwapTrigger starts it once on screen and replays it from
-             the 2D plan each time it scrolls back into view. -->
-        <div class="gw-layout-swap" data-layout-swap="">
-          <img class="gw-layout-swap__img" loading="lazy" decoding="async" src="/index_v2/layout-2d.webp" width="2000" height="1086" alt="A Gatherwise floor plan in 2D: an uploaded venue plan with ceremony rows, round and serpentine guest tables, dance floor, bars and a food truck, with options to upload a floor plan or browse the floor plan library.">
-          <div class="gw-layout-swap__mask">
-            <img class="gw-layout-swap__img gw-layout-swap__3d" loading="lazy" decoding="async" src="/index_v2/layout-3d.webp" width="2000" height="1086" alt="The same event layout switched to 3D view: the venue, ceremony seating, tables, dance floor and tents shown in a 3D model with views for walk, tour, lighting and guest names.">
-          </div>
-          <span class="gw-layout-swap__line" aria-hidden="true"></span>
-        </div>
-      </figure>
     </div>
   </section>
 
@@ -874,7 +842,7 @@ const PAGE_HTML = `
     <nav aria-label="Product" class="gw-site-footer__nav">
       <h2 style="font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gw-gold); margin: 0 0 4px; font-family: var(--gw-font-body); font-weight: 700">Product</h2>
       <a class="gwv2-footlink" href="#timelines" style="font-size: 14.5px; color: rgb(var(--gw-parchment-rgb) / 0.7); text-decoration: none">Smart timelines</a>
-      <a class="gwv2-footlink" href="#layouts" style="font-size: 14.5px; color: rgb(var(--gw-parchment-rgb) / 0.7); text-decoration: none">Seating &amp; layouts</a>
+      <a class="gwv2-footlink" href="#main" style="font-size: 14.5px; color: rgb(var(--gw-parchment-rgb) / 0.7); text-decoration: none">Seating &amp; layouts</a>
       <a class="gwv2-footlink" href="#sales" style="font-size: 14.5px; color: rgb(var(--gw-parchment-rgb) / 0.7); text-decoration: none">Proposals &amp; invoicing</a>
       <a class="gwv2-footlink" href="#everything" style="font-size: 14.5px; color: rgb(var(--gw-parchment-rgb) / 0.7); text-decoration: none">All features</a>
       <a class="gwv2-footlink" href="#mobile" style="font-size: 14.5px; color: rgb(var(--gw-parchment-rgb) / 0.7); text-decoration: none">Mobile app</a>

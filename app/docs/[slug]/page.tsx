@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import DocsShell from "../DocsShell";
+import TocSpy from "../TocSpy";
 import { getAllArticles, getArticle } from "../docs-data";
 import styles from "../docs.module.css";
 
@@ -118,7 +119,7 @@ export default async function DocPage({ params }: Props) {
           </p>
 
           {toc && (
-            <nav className={styles.tocInline} aria-label="On this page">
+            <nav className={styles.tocInline} aria-label="On this page (inline)">
               <div className={styles.railLabel}>On this page</div>
               {toc}
             </nav>
@@ -136,12 +137,13 @@ export default async function DocPage({ params }: Props) {
         </main>
 
         {toc && (
-          <aside className={styles.rail} aria-label="On this page">
+          <aside className={styles.rail} aria-label="On this page" data-toc="">
             <div className={styles.railLabel}>On this page</div>
             {toc}
           </aside>
         )}
       </div>
+      {toc && <TocSpy activeClass={styles.tocOn} />}
     </DocsShell>
   );
 }

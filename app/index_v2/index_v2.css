@@ -2461,3 +2461,11 @@
   border: 0;
   pointer-events: none;
 }
+
+/* Hero: product loop iframe (hero-loop/hero.html), sized from its own width */
+.gwv2 .gw-loop__frame{width:100%;container-type:inline-size}
+.gwv2 .gw-loop__frame iframe{display:block;width:100%;height:calc(56.88cqw + 42px);border:0;background:transparent}
+@media (min-width:1000px){.gwv2 [data-hero-grid]{grid-template-columns:minmax(0,4fr) minmax(0,7fr)!important;gap:48px!important}}
+/* bigger, and running off the right edge of the screen on purpose (past the
+   gutter, so it reads as a bleed rather than a clipped box) */
+@media (min-width:1000px){.gwv2 .gw-loop__frame{width:calc(100% + max(64px, (100vw - 1180px) / 2) + 60px)}}

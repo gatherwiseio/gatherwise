@@ -18,6 +18,7 @@
 
 import { useEffect } from "react";
 
+import { bindLive } from "./bindLive";
 import { watchActivation } from "./scrollActivation";
 
 const ORIGIN = "https://player.vimeo.com";
@@ -25,12 +26,14 @@ const ORIGIN = "https://player.vimeo.com";
 const REVEAL = 1 / 3;
 
 export default function TimelineVideoTrigger() {
-  useEffect(() => {
-    const frame = document.querySelector<HTMLIFrameElement>(
-      "iframe[data-vimeo-timeline]",
-    );
-    const box = frame?.closest<HTMLElement>(".gw-timeline-vimeo");
-    if (!frame || !box) return;
+  useEffect(
+    () =>
+      // re-attach if the page swaps in a fresh copy of the markup
+      bindLive(
+        () => document.querySelector<HTMLIFrameElement>("iframe[data-vimeo-timeline]"),
+        (frame) => {
+    const box = frame.closest<HTMLElement>(".gw-timeline-vimeo");
+    if (!box) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -98,7 +101,10 @@ export default function TimelineVideoTrigger() {
       near.disconnect();
       unwatch();
     };
-  }, []);
+        },
+      ),
+    [],
+  );
 
   return null;
 }

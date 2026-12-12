@@ -1,13 +1,21 @@
 import GatherwiseLogo from "../GatherwiseLogo";
 import Link from "next/link";
-import { Cormorant_Garamond } from "next/font/google";
+import { Cormorant_Garamond, Playfair_Display } from "next/font/google";
 import { SECTIONS, type DocArticle } from "./docs-data";
 import styles from "./docs.module.css";
+import HelpDialog from "./HelpDialog";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
   weight: ["500", "600"],
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  weight: ["500"],
   display: "swap",
 });
 
@@ -52,15 +60,30 @@ export default function DocsShell({
   );
 
   return (
-    <div className={`${cormorant.variable} ${styles.page}`}>
-      <header className={styles.header}>
+    <div className={`${cormorant.variable} ${playfair.variable} ${styles.page}`}>
+      <aside className={styles.sidebar}>
         <div className={styles.brand}>
           <GatherwiseLogo className={styles.brandLogo} />
           <Link href="/docs" className={styles.brandDocs}>
             Docs
           </Link>
         </div>
-        <div className={styles.headerLinks}>
+        <details className={styles.navMobile}>
+          <summary>Browse all docs</summary>
+          {navList}
+        </details>
+        <div className={styles.navDesktop}>{navList}</div>
+        <div className={styles.sideFoot}>
+          <HelpDialog />
+          <a href="https://app.gatherwise.io/login" className={styles.backLink}>
+            &larr; Log in to Gatherwise
+          </a>
+        </div>
+      </aside>
+
+      <div className={styles.main}>
+        <div className={styles.topbar}>
+          <div className={styles.topbarIn}>
           <Link href="/#pricing" className={styles.headerLink}>
             Pricing
           </Link>
@@ -70,23 +93,8 @@ export default function DocsShell({
           <a href="https://app.gatherwise.io/login?m=signup" className={styles.btnPrimary}>
             Start free trial
           </a>
-        </div>
-      </header>
-
-      <div className={styles.shell}>
-        <aside className={styles.sidebar}>
-          <details className={styles.navMobile}>
-            <summary>Browse all docs</summary>
-            {navList}
-          </details>
-          <div className={styles.navDesktop}>{navList}</div>
-          <div className={styles.helpCard}>
-            <strong>Get help</strong>
-            <span>Can&apos;t find an answer?</span>
-            <a href="mailto:support@gatherwise.io">support@gatherwise.io</a>
           </div>
-        </aside>
-
+        </div>
         {children}
       </div>
     </div>
