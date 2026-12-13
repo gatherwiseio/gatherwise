@@ -1,0 +1,148 @@
+/* /features/tasks hero mock: tokens only, drawn from the app's task panel. */
+.stage {
+  position: relative;
+  padding-bottom: 56px; /* the reminder hangs this far below the card */
+}
+.card {
+  margin: 0;
+  overflow: hidden;
+  background: var(--gw-color-surface-raised);
+  border: 1px solid var(--gw-color-border);
+  border-radius: var(--gw-radius-14);
+  font-size: 14px;
+  color: var(--gw-color-text-heading);
+}
+.card svg { flex: none; }
+
+/* the "visible to clients" bar, inset at the top of the panel */
+.visible {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 16px 0;
+  padding: 11px 14px;
+  background: var(--gw-color-positive-bg);
+  border: 1px solid var(--gw-color-positive-border);
+  border-radius: 8px;
+  font-size: 13.5px;
+}
+.visibleText { display: inline-flex; align-items: center; gap: 8px; color: var(--gw-color-positive-text); }
+.invisible { color: var(--gw-color-text-heading); font-weight: var(--gw-weight-600); white-space: nowrap; }
+
+.body { padding: 18px 20px 20px; }
+.title {
+  margin: 0 0 16px;
+  font-size: clamp(19px, 1.7vw, 22px);
+  font-weight: var(--gw-weight-600);
+  line-height: 1.25;
+  color: var(--gw-color-text-heading);
+}
+.fields {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 12px;
+  margin: 0 0 16px;
+}
+.fields dt { color: var(--gw-color-text-muted); }
+.fields dd { margin: 0; }
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 8px 10px;
+  border: 1px solid var(--gw-color-border);
+  border-radius: 8px;
+}
+.person { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.avatar {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.select { display: inline-flex; align-items: center; gap: 10px; }
+.select svg { color: var(--gw-color-text-muted); }
+
+.label { margin: 0 0 8px; color: var(--gw-color-text-muted); }
+.editor {
+  margin-bottom: 14px;
+  border: 1px solid var(--gw-color-border);
+  border-radius: 10px;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--gw-color-border-subtle);
+  color: var(--gw-color-text-heading);
+}
+.size {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--gw-color-surface-sunken);
+  font-size: 12.5px;
+}
+.wide { display: inline-flex; gap: 14px; }
+.text { margin: 0; padding: 12px; line-height: 1.55; color: var(--gw-color-text); }
+
+.composer {
+  border: 1px solid var(--gw-color-border);
+  border-radius: 10px;
+}
+.message { margin: 0; padding: 12px 12px 8px; line-height: 1.5; }
+.mention { color: var(--gw-color-text-accent); }
+.file {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 12px 12px;
+  padding: 6px 10px;
+  border: 1px solid var(--gw-color-border);
+  border-radius: 8px;
+  font-size: 13px;
+}
+.file svg { color: var(--gw-color-text-muted); }
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--gw-color-border-subtle);
+}
+.clip { display: inline-flex; color: var(--gw-color-text-muted); }
+.mentionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border: 1px solid var(--gw-gold-370);
+  border-radius: 6px;
+  font-size: 13px;
+}
+.mentionBtn svg { color: var(--gw-color-text-accent); }
+.send {
+  margin-left: auto;
+  padding: 7px 18px;
+  border-radius: 6px;
+  background: var(--gw-gold-370);
+  color: var(--gw-color-surface-raised);
+  font-size: 13.5px;
+  font-weight: var(--gw-weight-600);
+}
+
+/* phones: drop the less telling toolbar buttons so it holds one row */
+@media (max-width: 560px) {
+  .stage { padding-bottom: 72px; }
+  .visible { margin: 12px 12px 0; padding-inline: 12px; }
+  .body { padding: 16px 14px; }
+  .fields { grid-template-columns: 78px minmax(0, 1fr); }
+  .wide { display: none; }
+  .visibleText { font-size: 13px; }
+}

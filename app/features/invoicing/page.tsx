@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import FeaturePage from "../FeaturePage";
+import FeatureLanding from "../FeatureLanding";
+import { ProductShot } from "../../components/marketing/ProductShot";
+
+// /features/invoicing on the design system: see ../FeatureLanding.tsx.
 
 const SLUG = "invoicing";
 const TITLE = "Event Invoicing Software for Planners | Gatherwise";
@@ -31,29 +34,23 @@ export const metadata: Metadata = {
   },
 };
 
+const details = [
+  { title: "Card or bank transfer", text: "Turn on the payment options you want, with the fees stated up front." },
+  { title: "Discount bank transfers", text: "Offer a percentage off when a client pays by transfer." },
+  { title: "Paid, on the event", text: "Payments land back on the event and its budget line." },
+];
+
 export default function Page() {
   return (
-    <FeaturePage
+    <FeatureLanding
       slug={SLUG}
       eyebrow="Features · Invoicing"
       title="Invoicing"
       intro="Build the invoice on the event it belongs to, switch on the payment methods you want, and offer a lower price for bank transfer. What is quoted, paid and outstanding stays visible without a second accounting tool."
-      screenshotSrc={`/images/features/${SLUG}.png`}
-      screenshotAlt="The Gatherwise invoice creator, with payment methods and a live invoice preview"
-      details={[
-        {
-          title: "Card or bank transfer",
-          text: "Turn on the payment options you want, with the fees stated up front.",
-        },
-        {
-          title: "Discount bank transfers",
-          text: "Offer a percentage off when a client pays by transfer.",
-        },
-        {
-          title: "Paid, on the event",
-          text: "Payments land back on the event and its budget line.",
-        },
-      ]}
+      details={details}
+      media={
+        <ProductShot src={`/images/features/${SLUG}.png`} alt="The Gatherwise invoice creator, with payment methods and a live invoice preview" width={1588} height={1046} />
+      }
     />
   );
 }

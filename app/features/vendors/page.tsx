@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import FeaturePage from "../FeaturePage";
+import FeatureLanding from "../FeatureLanding";
+import { VendorMock } from "./VendorMock";
+
+// /features/vendors on the design system: see ../FeatureLanding.tsx.
 
 const SLUG = "vendors";
 const TITLE = "Event & Wedding Vendor Management Software | Gatherwise";
@@ -31,29 +34,21 @@ export const metadata: Metadata = {
   },
 };
 
+const details = [
+  { title: "Contacts on file", text: "Every person at the vendor, with the notes from the last call." },
+  { title: "Linked to the budget", text: "Quoted, paid and remaining update as invoices settle." },
+  { title: "Collaborate here", text: "Comment and @mention on the vendor booking, so the chase stays with it." },
+];
+
 export default function Page() {
   return (
-    <FeaturePage
+    <FeatureLanding
       slug={SLUG}
       eyebrow="Features · Vendors & budget"
       title="Vendors & budget"
       intro="Each vendor keeps its own contacts, notes and documents — and the budget line it is attached to. Quoted, paid and remaining sit side by side, so a nudge about the balance goes out from the same place the number lives."
-      screenshotSrc={`/images/features/${SLUG}.png`}
-      screenshotAlt="A Gatherwise vendor profile with contacts, a linked expense, and a comment thread"
-      details={[
-        {
-          title: "Contacts on file",
-          text: "Every person at the vendor, with the notes from the last call.",
-        },
-        {
-          title: "Linked to the budget",
-          text: "Quoted, paid and remaining update as invoices settle.",
-        },
-        {
-          title: "Collaborate here",
-          text: "Comment and @mention on the vendor booking, so the chase stays with it.",
-        },
-      ]}
+      details={details}
+      media={<VendorMock />}
     />
   );
 }

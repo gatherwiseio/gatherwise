@@ -1,0 +1,159 @@
+/* Marketing sections: styles that used to be inline in the homepage markup.
+   Colours, type and spacing come only from the design tokens
+   (app/styles/tokens.css). Selectors start with .gwv4 so they keep winning
+   over the older index_v2.css rules the way the inline styles did. */
+
+/* ---- Skip link ------------------------------------------------------------ */
+.gwv4 .gw-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--gw-brown-840);
+  color: var(--gw-sand-55);
+  font-size: 14px;
+}
+
+/* ---- Header --------------------------------------------------------------- */
+.gwv4 .gw-hdr {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--gw-color-surface-feature);
+  padding: 16px var(--gw-layout-gutter);
+  transition: padding 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+.gwv4 .gw-hdr__in {
+  max-width: var(--gw-layout-container);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gw-space-5);
+}
+.gwv4 .gw-hdr__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  text-decoration: none;
+}
+.gwv4 .gw-hdr__logo img {
+  display: block;
+  width: 184px;
+  height: auto;
+}
+.gwv4 .gw-hdr .gw-hdr__nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+.gwv4 .gw-hdr__links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  font-size: var(--gw-type-ui-size);
+  letter-spacing: 0.01em;
+}
+.gwv4 .gw-hdr__links .gwv2-navlink {
+  color: var(--gw-color-text-muted);
+  text-decoration: none;
+}
+.gwv4 .gw-hdr__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--gw-space-4);
+}
+.gwv4 .gw-hdr__actions .gw-hdr__login {
+  color: var(--gw-color-text-strong);
+  font-size: var(--gw-type-ui-size);
+  font-weight: var(--gw-weight-600);
+  text-decoration: none;
+}
+.gwv4 .gw-hdr .gw-hdr__burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid rgb(var(--gw-brown-840-rgb) / 0.18);
+  border-radius: var(--gw-radius-5);
+  cursor: pointer;
+  list-style: none;
+}
+.gwv4 .gw-hdr__burger > span {
+  display: grid;
+  gap: var(--gw-space-1);
+}
+.gwv4 .gw-hdr__burger > span > span {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: var(--gw-color-text-strong);
+}
+
+/* ---- Comparison section ----------------------------------------------------- */
+.gwv4 .gw-cmp-sec {
+  background: var(--gw-color-surface);
+  padding: var(--gw-layout-section-y) var(--gw-layout-gutter);
+}
+.gwv4 .gw-cmp-sec__in {
+  max-width: var(--gw-layout-container);
+  margin: 0 auto;
+}
+.gwv4 .gw-cmp-sec__intro {
+  max-width: 52em;
+}
+.gwv4 .gw-cmp-sec .gw-cmp-sec__lede {
+  margin: 18px 0 0;
+  max-width: 62ch;
+  font-size: var(--gw-type-body-lg-size);
+  line-height: 1.65;
+  color: var(--gw-color-text);
+  text-wrap: pretty;
+}
+.gwv4 .gw-cmp-sec .gwv4-cmp-wrap {
+  overflow-x: auto;
+  margin: clamp(30px, 4vw, 44px) 0 0;
+}
+
+/* ---- Review dialog: name and role --------------------------------------------- */
+.gwv4 .gw-modal__who {
+  font-size: var(--gw-type-ui-size);
+  line-height: var(--gw-type-ui-leading);
+  color: var(--gw-color-text-muted);
+}
+.gwv4 .gw-modal__who .gw-modal__name {
+  color: var(--gw-color-text-strong);
+  font-weight: var(--gw-weight-700);
+}
+
+/* ---- FAQ ------------------------------------------------------------------- */
+.gwv4 .gw-faq-strong {
+  color: var(--gw-color-text-strong);
+  font-weight: var(--gw-weight-600);
+}
+
+/* ---- Footer ---------------------------------------------------------------- */
+.gwv4 .gw-foot__logo {
+  display: block;
+  width: 184px;
+  max-width: none;
+  height: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+}
+.gwv4 .gw-foot__blurb {
+  margin: 18px 0 0;
+  max-width: 26em;
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgb(var(--gw-sand-55-rgb) / 0.6);
+}
+.gwv4 .gw-site-footer__nav .gw-foot__link {
+  font-size: var(--gw-type-ui-size);
+  color: var(--gw-color-text-muted);
+  text-decoration: none;
+}

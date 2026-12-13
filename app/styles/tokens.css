@@ -1,0 +1,22 @@
+/* ============================================================================
+   Gatherwise design tokens: entry point
+   ----------------------------------------------------------------------------
+   Three layers, each only allowed to use the one before it:
+
+     1. tokens/primitives.css   raw values       --gw-brown-950, --gw-gold-400
+     2. themes/gatherwise.css   semantic roles   --gw-color-text, --gw-color-action
+     3. tokens/components.css   per component    --gw-button-bg, --gw-card-radius
+
+   Pages and components use layers 2 and 3 only. A new theme = a new file in
+   themes/ that remaps layer 2, imported below and switched on with
+   <html data-theme="name">. See DESIGN.md.
+
+   Two fonts: Libre Caslon Text (headings) and DM Sans (everything else).
+
+   Loaded site-wide from app/layout.tsx. The homepage (app/index_new) is the
+   first page built on it.
+   ========================================================================== */
+
+@import "./tokens/primitives.css";
+@import "./themes/gatherwise.css";
+@import "./tokens/components.css";

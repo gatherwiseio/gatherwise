@@ -1,0 +1,131 @@
+/* /features/vendors hero mock: tokens only, after the app's vendor panel
+   (the same pattern as ../tasks/TaskMock.module.css). */
+.stage {
+  position: relative;
+  padding-bottom: 56px; /* the reminder hangs this far below the card */
+}
+.card {
+  margin: 0;
+  padding: 20px;
+  background: var(--gw-color-surface-raised);
+  border: 1px solid var(--gw-color-border);
+  border-radius: var(--gw-radius-14);
+  font-size: 14px;
+  color: var(--gw-color-text-heading);
+}
+.card svg { flex: none; }
+.card p { margin: 0; }
+
+.head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.title {
+  font-size: clamp(19px, 1.7vw, 22px);
+  font-weight: var(--gw-weight-600);
+  line-height: 1.25;
+}
+.booked {
+  padding: 3px 10px;
+  border: 1px solid var(--gw-color-positive-border);
+  border-radius: 999px;
+  background: var(--gw-color-positive-bg);
+  color: var(--gw-color-positive-text);
+  font-size: 12.5px;
+  font-weight: var(--gw-weight-600);
+}
+
+.fields { display: grid; gap: 8px; margin: 0 0 16px; }
+.field { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; }
+.field dt { color: var(--gw-color-text-muted); }
+.field dd { margin: 0; }
+
+.contacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.contact {
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  border: 1px solid var(--gw-color-border);
+  border-radius: 10px;
+}
+.contactLabel { margin-bottom: 4px !important; color: var(--gw-color-text-muted); font-size: 12.5px; }
+.contactName { font-weight: var(--gw-weight-600); }
+.contactLine { color: var(--gw-color-text); font-size: 13px; overflow-wrap: anywhere; }
+
+/* the linked expense: the budget line on the vendor */
+.expense {
+  margin-bottom: 14px;
+  padding: 14px;
+  background: var(--gw-sand-65);
+  border: 1px solid var(--gw-gold-305);
+  border-radius: 10px;
+}
+.expenseHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgb(var(--gw-brown-900-rgb) / 0.1);
+}
+.expenseTitle { display: inline-flex; align-items: center; gap: 8px; font-weight: var(--gw-weight-600); }
+.expenseTitle svg { color: var(--gw-color-text-accent); }
+.open {
+  padding: 5px 10px;
+  border: 1px solid var(--gw-color-border);
+  border-radius: 6px;
+  background: var(--gw-color-surface-raised);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.money {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  margin: 0 0 12px;
+  font-variant-numeric: tabular-nums;
+}
+.money dt { color: var(--gw-color-text-muted); }
+.money dd { margin: 0; text-align: right; font-weight: var(--gw-weight-600); }
+.money .paid { color: var(--gw-color-text-accent); }
+.progress { display: flex; align-items: center; gap: 12px; }
+.track { flex: 1; height: 6px; border-radius: 3px; background: rgb(var(--gw-brown-900-rgb) / 0.08); overflow: hidden; }
+.fill { display: block; height: 100%; border-radius: inherit; background: var(--gw-gold-370); }
+.pct { color: var(--gw-color-text-muted); font-size: 12.5px; white-space: nowrap; }
+
+.label { margin-bottom: 8px !important; color: var(--gw-color-text-muted); }
+.composer { border: 1px solid var(--gw-color-border); border-radius: 10px; }
+.message { padding: 12px 12px 10px; line-height: 1.5; }
+.mention { color: var(--gw-color-text-accent); }
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--gw-color-border-subtle);
+}
+.clip { display: inline-flex; color: var(--gw-color-text-muted); }
+.mentionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border: 1px solid var(--gw-gold-370);
+  border-radius: 6px;
+  font-size: 13px;
+}
+.mentionBtn svg { color: var(--gw-color-text-accent); }
+.send {
+  margin-left: auto;
+  padding: 7px 18px;
+  border-radius: 6px;
+  background: var(--gw-gold-370);
+  color: var(--gw-color-surface-raised);
+  font-size: 13.5px;
+  font-weight: var(--gw-weight-600);
+}
+
+@media (max-width: 560px) {
+  .stage { padding-bottom: 72px; }
+  .card { padding: 14px; }
+  .field { grid-template-columns: 78px minmax(0, 1fr); }
+  .contacts { grid-template-columns: minmax(0, 1fr); }
+}

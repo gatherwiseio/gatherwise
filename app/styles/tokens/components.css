@@ -1,0 +1,62 @@
+/* ============================================================================
+   Gatherwise tokens, layer 3 of 3: COMPONENTS
+   ----------------------------------------------------------------------------
+   Per-component settings, built only from semantic tokens. Change one of
+   these to restyle one component everywhere without touching the theme.
+   Because they point at semantic tokens, they follow the theme and
+   data-surface="inverse" automatically.
+
+   Why the selector lists [data-surface] too: a custom property that uses
+   var() is worked out on the element that declares it, and children inherit
+   the finished value. Re-declaring these on every themed or inverse element
+   makes them pick up that element's remapped colours.
+   ========================================================================== */
+
+:root,
+[data-theme],
+[data-surface] {
+  /* Primary button */
+  --gw-button-bg: var(--gw-color-action);
+  --gw-button-bg-hover: var(--gw-color-action-hover);
+  --gw-button-text: var(--gw-color-text-on-action);
+  --gw-button-radius: var(--gw-shape-control);
+  --gw-button-padding: 11px 20px;
+  --gw-button-font-size: var(--gw-type-ui-size);
+  --gw-button-font-weight: var(--gw-weight-600);
+
+  /* Outline button */
+  --gw-button-outline-border: var(--gw-color-border-accent);
+  --gw-button-outline-text: var(--gw-color-text-accent);
+  --gw-button-outline-bg-hover: var(--gw-color-action-ghost-hover);
+
+  /* Email trial field (hero and closing CTA) */
+  --gw-trial-bg: var(--gw-color-surface-field);
+  --gw-trial-radius: var(--gw-shape-field);
+  --gw-trial-padding: 5px;
+  --gw-trial-height: 58px;
+
+  /* Card */
+  --gw-card-bg: var(--gw-color-surface-raised);
+  --gw-card-border: var(--gw-color-border);
+  --gw-card-radius: var(--gw-shape-card);
+  --gw-card-padding: var(--gw-space-6);
+
+  /* Pricing plan */
+  --gw-plan-border: var(--gw-color-border-subtle);
+  --gw-plan-border-featured: var(--gw-color-border-accent);
+
+  /* Tabs */
+  --gw-tabs-track: var(--gw-color-surface-sunken);
+  --gw-tabs-radius: var(--gw-shape-pill);
+  --gw-tabs-text: var(--gw-color-text-muted);
+  --gw-tabs-text-active: var(--gw-color-text-heading);
+
+  /* Eyebrow (label above a section heading) */
+  --gw-eyebrow-color: var(--gw-color-text-accent);
+
+  /* Dialog */
+  --gw-dialog-bg: var(--gw-color-surface-overlay);
+  --gw-dialog-radius: var(--gw-shape-card);
+  --gw-dialog-shadow: var(--gw-elevation-dialog);
+  --gw-dialog-backdrop: rgb(30 27 24 / 0.45);
+}

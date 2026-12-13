@@ -1,0 +1,94 @@
+/* Closing band: tokens only; always on the dark ground. */
+.band {
+  background: var(--gw-color-surface-inverse);
+  padding: var(--gw-layout-section-y) var(--gw-layout-gutter) calc(var(--gw-layout-section-y) * 0.5);
+}
+.inner {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+.title {
+  margin: 0 0 var(--gw-space-4);
+  font-family: var(--gw-font-heading);
+  font-weight: var(--gw-type-heading-weight);
+  font-size: var(--gw-type-heading-size);
+  line-height: var(--gw-type-heading-leading);
+  letter-spacing: var(--gw-type-heading-tracking);
+  color: var(--gw-color-on-inverse-heading);
+  text-wrap: balance;
+}
+.text {
+  margin: 0 auto var(--gw-space-8);
+  max-width: 46ch;
+  font-size: var(--gw-type-body-lg-size);
+  line-height: 1.65;
+  color: var(--gw-color-on-inverse-text);
+  text-wrap: pretty;
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 var(--gw-space-8);
+  border-radius: var(--gw-button-radius);
+  background: var(--gw-button-bg);
+  color: var(--gw-button-text);
+  font-size: 15.5px;
+  font-weight: var(--gw-button-font-weight);
+  text-decoration: none;
+  transition: background-color var(--gw-motion-hover) ease, transform var(--gw-motion-press) var(--gw-motion-ease);
+}
+.action:active {
+  transform: scale(var(--gw-motion-press-scale));
+}
+.action:focus-visible {
+  outline: none;
+  box-shadow: var(--gw-focus-ring);
+}
+.note {
+  margin: var(--gw-space-4) 0 0;
+  font-size: var(--gw-type-small-size);
+  color: var(--gw-color-on-inverse-muted);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gw-space-4) var(--gw-space-7);
+}
+/* quiet text link beside the button, underlined in gold */
+.secondary {
+  padding-bottom: 3px;
+  border-bottom: 2px solid var(--gw-color-action);
+  font-size: 15px;
+  font-weight: var(--gw-weight-600);
+  letter-spacing: 0.02em;
+  color: var(--gw-color-on-inverse-heading);
+  text-decoration: none;
+  transition: color var(--gw-motion-hover) ease;
+}
+.secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--gw-focus-ring);
+  border-radius: var(--gw-shape-control);
+}
+@media (hover: hover) and (pointer: fine) {
+  .action:hover { background: var(--gw-button-bg-hover); }
+  .secondary:hover { color: var(--gw-color-action); }
+}
+/* phones: text reads left-aligned, the button runs full width */
+@media (max-width: 560px) {
+  .inner { text-align: left; }
+  .text { margin-left: 0; }
+  .actions { justify-content: flex-start; }
+  .action { display: flex; width: 100%; }
+}
+
+/* touch screens: a 44px tall hit area without changing the look */
+@media (pointer: coarse) {
+  .secondary { position: relative; }
+  .secondary::after { content: ""; position: absolute; inset: -12px -4px; }
+}

@@ -101,7 +101,7 @@ export default function HelpDialog() {
           {status === "sent" ? (
             <div role="status">
               <p className={styles.helpText}>
-                We&apos;ll reply by email, usually within one business day.
+                We&apos;ll reply by email, usually within 1&ndash;2 business days.
               </p>
               <button type="button" className={styles.helpDone} onClick={close}>
                 Done
@@ -122,7 +122,6 @@ export default function HelpDialog() {
                 name="email"
                 required
                 autoComplete="email"
-                placeholder="you@yourstudio.com"
               />
               <label className={styles.helpLabel} htmlFor={`${id}-msg`}>
                 How can we help?

@@ -1,25 +1,18 @@
 import type { Metadata } from "next";
-import GatherwiseLogo from "../../GatherwiseLogo";
-import Link from "next/link";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
-import styles from "./page.module.css";
-import { SoftwareApplicationJsonLd, FaqJsonLd } from "../../compare/jsonld";
-import OtherFeatures from "../OtherFeatures";
+import FeatureLanding from "../FeatureLanding";
+import { SoftwareApplicationJsonLd } from "../../compare/jsonld";
+import { ProductLoop } from "../../components/marketing/ProductLoop";
+import { Section } from "../../components/marketing/Section";
+import { NumberedPoints } from "../../components/marketing/NumberedPoints";
+import { FaqAside } from "../../components/marketing/FaqAside";
+import SupportDialog from "../../index_new/SupportDialog";
+import s from "./page.module.css";
 
-// Scoped to this route, same as the /compare pages this design system shares.
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
+// /features/timeline on the design system: see ../FeatureLanding.tsx. The
+// hero plays the homepage animation's timeline screen; below it, the steps on
+// the dark band, sharing with its screenshots and tip, and the FAQ.
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
+const SLUG = "timeline";
 const TITLE = "Event & Wedding Timeline Software for Planners | Gatherwise";
 const DESCRIPTION =
   "Build a run of show for every event day, assign each item to a vendor, guest or teammate, and share a filtered PDF timeline. Start a free trial.";
@@ -48,15 +41,6 @@ export const metadata: Metadata = {
     images: [OG_IMAGE],
   },
 };
-
-const runOfShow = [
-  { time: "9:00 am", label: "Hair & makeup appointments", who: "Guests · bridal suite" },
-  { time: "1:30 pm", label: "Florist load-in", who: "Vendor · Wildfield Floral" },
-  { time: "3:15 pm", label: "First look", who: "Vendor · photography" },
-  { time: "4:00 pm", label: "Ceremony", who: "Client team · lead planner" },
-  { time: "TBD", label: "Toasts", who: "Time not set yet" },
-  { time: "10:30 pm", label: "Teardown", who: "Vendor · venue ops" },
-];
 
 const steps = [
   {
@@ -135,250 +119,104 @@ const faqs = [
 
 export default function Page() {
   return (
-    <div className={`${cormorant.variable} ${dmSans.variable} ${styles.page}`}>
-      <header className={styles.header}>
-        <div className={styles.brand}>
-          <GatherwiseLogo />
-        </div>
-        <nav className={styles.nav}>
-          <Link href="/" className={`${styles.navLink} ${styles.navLinkActive}`}>
-            Features
-          </Link>
-          <Link href="/#pricing" className={styles.navLink}>
-            Pricing
-          </Link>
-          <Link href="/compare" className={styles.navLink}>
-            Comparison
-          </Link>
-          <a
-            href="https://app.gatherwise.io/login?m=signup"
-            className={styles.btnPrimary}
-          >
-            Start free trial
-          </a>
-        </nav>
-      </header>
+    <FeatureLanding
+      slug={SLUG}
+      eyebrow="Features · Timelines"
+      title={
+        <>
+          Event timelines, from the first hair appointment to the{" "}
+          <span className="accent">last dance</span>.
+        </>
+      }
+      intro="Every event in Gatherwise has its own timeline. Build the schedule for each event day, name the vendor, guest or collaborator responsible for every item, and send each of them a version with only their own call times on it."
+      secondary={{ label: "See how sharing works", href: "#sharing" }}
+      cta="Bring one live event over, build its timeline, and send the first filtered PDF today."
+      media={
+        <ProductLoop
+          bleed
+          src="/index_v2/hero-loop/hero.html?tabs=off&hover=off&only=timeline"
+          title="A Gatherwise event timeline, each item with its time and the vendor, guest or collaborator responsible"
+        />
+      }
+    >
+      <Section
+        tone="dark"
+        eyebrow="How it works"
+        title="Four steps, then you share it."
+      >
+        <NumberedPoints
+          items={steps.map((st) => ({ title: st.title, text: st.body }))}
+        />
+      </Section>
 
-      <main>
-        <section className={styles.hero}>
-          <div className={styles.heroCopy}>
-            <div className={styles.eyebrow}>Features · Timelines</div>
-            <h1 className={styles.heroTitle}>
-              Event timelines, from the first hair appointment to the{" "}
-              <span className={styles.heroTitleAccent}>last dance</span>.
-            </h1>
-            <p className={styles.heroLede}>
-              Every event in Gatherwise has its own timeline. Build the
-              schedule for each event day, name the vendor, guest or
-              collaborator responsible for every item, and send each of them a
-              version with only their own call times on it.
+      {/* two columns from the top: the heading, intro and four options on the
+          left; the PDF Builder screenshot and the pro tip on the right */}
+      <Section id="sharing">
+        <div className={s.split}>
+          <div>
+            <p className={s.eyebrow}>Sorting, filtering &amp; sharing</p>
+            <h2 className={s.title}>One schedule. A version for everyone on it.</h2>
+            <p className={s.lede}>
+              Drag items into the order the day actually runs, or let them sort by time. Then choose Share: View PDF
+              hands you the whole run of show, and PDF Builder narrows it to one responsible collaborator, guest or
+              vendor — so the florist receives the florist&apos;s call times and the couple receives the whole weekend.
             </p>
-            <div className={styles.heroActions}>
-              <a
-                href="https://app.gatherwise.io/login?m=signup"
-                className={styles.btnPrimaryLarge}
-              >
-                Start free trial
-              </a>
-              <a href="#sharing" className={styles.linkQuiet}>
-                See how sharing works
-              </a>
-            </div>
-          </div>
-
-          <div className={styles.panel}>
-            <div className={styles.panelHead}>
-              <span className={styles.panelTitle}>
-                Saturday, November 8 — Wedding day
-              </span>
-              <span className={styles.panelTag}>42 items</span>
-            </div>
-            {runOfShow.map((item) => (
-              <div key={item.time + item.label} className={styles.panelRow}>
-                <span className={styles.panelTime}>{item.time}</span>
-                <span>
-                  <span className={styles.panelLabel}>{item.label}</span>
-                  <span className={styles.panelWho}>{item.who}</span>
-                </span>
-              </div>
-            ))}
-            <div className={styles.panelChips}>
-              <span className={styles.chip}>3 event days</span>
-              <span className={`${styles.chip} ${styles.chipSolid}`}>
-                Shared as PDF
-              </span>
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.steps}>
-          <div className={styles.stepsHead}>
-            <div className={styles.eyebrow}>How it works</div>
-            <h2 className={`${styles.sectionTitle} ${styles.sectionTitleOnDark}`}>
-              Four steps, then you share it.
-            </h2>
-          </div>
-          <div className={styles.stepsGrid}>
-            <div className={styles.stepsPair}>
-              {steps.slice(0, 2).map((step) => (
-                <div key={step.number} className={styles.winCard}>
-                  <div className={styles.winNumber} aria-hidden="true">
-                    {step.number}
-                  </div>
-                  <h3 className={styles.winTitle}>{step.title}</h3>
-                  <p className={styles.winText}>{step.body}</p>
-                </div>
-              ))}
-            </div>
-            <div className={styles.stepsPair}>
-              {steps.slice(2, 4).map((step) => (
-                <div key={step.number} className={styles.winCard}>
-                  <div className={styles.winNumber} aria-hidden="true">
-                    {step.number}
-                  </div>
-                  <h3 className={styles.winTitle}>{step.title}</h3>
-                  <p className={styles.winText}>{step.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="sharing" className={styles.sharing}>
-          <div className={styles.wide}>
-            <div className={styles.eyebrow}>Sorting, filtering &amp; sharing</div>
-            <h2 className={styles.sectionTitle}>
-              One schedule. A version for everyone on it.
-            </h2>
-
-            <p className={styles.sharingLede}>
-              Drag items into the order the day actually runs, or let them
-              sort by time. Then choose Share: View PDF hands you the whole
-              run of show, and PDF Builder narrows it to one responsible
-              collaborator, guest or vendor — so the florist receives the
-              florist&apos;s call times and the couple receives the whole
-              weekend.
-            </p>
-            <div className={styles.checklist}>
+            <ul className={s.checklist}>
               {sharing.map((item) => (
-                <div key={item.title} className={styles.checklistItem}>
-                  <span className={styles.checklistCheck} aria-hidden="true">
-                    ✓
-                  </span>
-                  <span>
-                    <span className={styles.checklistTitle}>{item.title}</span>
-                    <span className={styles.checklistBody}>{item.body}</span>
-                  </span>
-                </div>
+                <li key={item.title} className={s.check}>
+                  <h3 className={s.checkTitle}>{item.title}</h3>
+                  <p className={s.checkText}>{item.body}</p>
+                </li>
               ))}
-            </div>
-
-            <div className={styles.shots}>
-              <figure>
-                <img
-                  src="/images/timeline-share-menu.png"
-                  alt="A Gatherwise timeline with the Share menu open, showing View PDF and PDF Builder"
-                />
-                <figcaption className={styles.shotCaption}>
-                  Share gives you two ways out: View PDF for the full run of
-                  show, or PDF Builder.
-                </figcaption>
-              </figure>
-              <figure>
-                <img
-                  src="/images/timeline-pdf-builder.png"
-                  alt="The Gatherwise PDF Builder filtering a timeline by responsible vendor beside a live PDF preview"
-                />
-                <figcaption className={styles.shotCaption}>
-                  PDF Builder: filter by responsible collaborator, guest or
-                  vendor and the preview updates.
-                </figcaption>
-              </figure>
-            </div>
-
-            <div className={styles.callout}>
-              <div className={styles.eyebrow}>Pro tip</div>
-              <h3 className={styles.calloutTitle}>
-                Save time using Timeline Templates
-              </h3>
-              <p className={styles.calloutText}>
-                Create a template event with your standard structure — hair
-                and makeup, ceremony, reception, teardown — and import it into
-                every new client.
+            </ul>
+          </div>
+          <div className={s.aside}>
+            <figure className={s.shot}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/timeline-pdf-builder.png"
+                alt="The Gatherwise PDF Builder filtering a timeline by responsible vendor beside a live PDF preview"
+                loading="lazy"
+              />
+              <figcaption className={s.caption}>
+                PDF Builder: filter by responsible collaborator, guest or vendor and the preview updates.
+              </figcaption>
+            </figure>
+            <aside className={s.tip}>
+              <p className={s.tipLabel}>Pro tip</p>
+              <h3 className={s.tipTitle}>Save time using Timeline Templates</h3>
+              <p className={s.tipText}>
+                Create a template event with your standard structure — hair and makeup, ceremony, reception, teardown
+                — and import it into every new client.
               </p>
-              <p className={styles.calloutText}>
-                It saves hours on each event, and the timeline you have
-                refined over fifty weddings becomes the starting point for the
-                fifty-first.
+              <p className={s.tipText}>
+                It saves hours on each event, and the timeline you have refined over fifty weddings becomes the
+                starting point for the fifty-first.
               </p>
-            </div>
+            </aside>
           </div>
-        </section>
+        </div>
+      </Section>
 
-        <section className={styles.faq}>
-          <div className={styles.wide}>
-            <div className={styles.eyebrow}>Good to know</div>
-            <h2 className={styles.sectionTitle}>
-              Questions planners ask first.
-            </h2>
-            <div className={styles.faqGrid}>
-              {faqs.map((item) => (
-                <div key={item.question} className={styles.faqItem}>
-                  <h3 className={styles.faqQuestion}>{item.question}</h3>
-                  <p className={styles.faqAnswer}>{item.answer}</p>
-                </div>
-              ))}
-            </div>
-            <p className={styles.faqFoot}>
-              Still deciding? Read the full walkthrough in{" "}
-              <a href="https://app.gatherwise.io/docs/building-event-timelines">
-                Building event timelines
-              </a>
-              , or write to support@gatherwise.io.
-            </p>
-          </div>
-        </section>
-
-        <OtherFeatures slug="timeline" />
-
-        <section className={styles.cta}>
-          <div className={styles.ctaInner}>
-            <h2 className={styles.ctaTitle}>Start your free trial</h2>
-            <p className={styles.ctaText}>
-              Bring one live event over, build its timeline, and send the
-              first filtered PDF today.
-            </p>
-            <div className={styles.ctaActions}>
-              <a
-                href="https://app.gatherwise.io/login?m=signup"
-                className={styles.btnGold}
-              >
-                Start free trial
-              </a>
-              <a
-                href="https://calendly.com/alex-gatherwise/30min"
-                className={styles.btnGhost}
-              >
-                Talk to a human first
-              </a>
-            </div>
-            <p className={styles.ctaFine}>Cancel anytime</p>
-          </div>
-        </section>
-      </main>
-
-      <footer className={styles.footer}>
-        <span>© <span data-current-year="">{new Date().getFullYear()}</span> Gatherwise. Feature availability as of mid-2026.</span>
-        <span>
-          Effortless event planning starts here.{" "}
-          <a href="#cookie-settings" style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 3 }}>
-            Cookie settings
-          </a>
-        </span>
-      </footer>
-
+      <FaqAside
+        tone="linen"
+        eyebrow="Good to know"
+        title="Questions planners ask first."
+        lede={
+          <>
+            Still deciding? Read the full walkthrough in{" "}
+            <a href="/docs/building-event-timelines">Building event timelines</a>, or write to{" "}
+            <a href="mailto:support@gatherwise.io" data-support-link="support" aria-haspopup="dialog">
+              support@gatherwise.io
+            </a>
+            .
+          </>
+        }
+        faqs={faqs}
+      />
       <SoftwareApplicationJsonLd />
-      <FaqJsonLd faqs={faqs.map((f) => ({ question: f.question, answer: f.answer }))} />
-    </div>
+      {/* the support link in the FAQ opens the homepage's support pop-up, which sends the email */}
+      <SupportDialog />
+    </FeatureLanding>
   );
 }

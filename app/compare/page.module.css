@@ -1,0 +1,52 @@
+/* /compare_new: page layout only. Colours, type and spacing are tokens;
+   the header, list, closing band and footer are shared components. */
+.page {
+  background: var(--gw-color-surface);
+  color: var(--gw-color-text);
+  font-family: var(--gw-font-text);
+  -webkit-font-smoothing: antialiased;
+}
+.page ::selection {
+  background: var(--gw-sand-125);
+  color: var(--gw-color-text-heading);
+}
+.wrap {
+  max-width: var(--gw-layout-container);
+  margin: 0 auto;
+}
+
+.hero {
+  padding: clamp(56px, 8vw, 120px) var(--gw-layout-gutter) clamp(40px, 5vw, 64px);
+}
+.title {
+  margin: 0 0 var(--gw-space-6);
+  max-width: 15em;
+  font-family: var(--gw-font-heading);
+  font-weight: var(--gw-weight-400);
+  font-size: var(--gw-type-display-size);
+  line-height: var(--gw-type-display-leading);
+  letter-spacing: var(--gw-type-display-tracking);
+  color: var(--gw-color-text-heading);
+  text-wrap: balance;
+}
+.accent {
+  color: var(--gw-color-text-accent);
+}
+.lede {
+  margin: 0;
+  max-width: 58ch;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: var(--gw-type-lede-leading);
+  color: var(--gw-color-text-muted);
+  text-wrap: pretty;
+}
+
+.list {
+  padding: 0 var(--gw-layout-gutter) var(--gw-layout-section-y);
+}
+
+
+/* card titles: a smaller "vs" between the two names */
+.vs {
+  font-size: 0.78em;
+}

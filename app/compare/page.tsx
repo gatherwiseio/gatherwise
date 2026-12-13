@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
-import GatherwiseLogo from "../GatherwiseLogo";
-import Link from "next/link";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { DM_Sans, Libre_Caslon_Text } from "next/font/google";
 import { competitors } from "./competitors";
 import { SoftwareApplicationJsonLd } from "./jsonld";
-import shared from "./compare-shared.module.css";
-import styles from "./hub.module.css";
+import CurrentYear from "../index_new/CurrentYear";
+import { SimpleHeader } from "../components/marketing/SimpleHeader";
+import { SimpleFooter } from "../components/marketing/SimpleFooter";
+import { CardGrid } from "../components/marketing/CardGrid";
+import { CtaBand } from "../components/marketing/CtaBand";
+import s from "./page.module.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+// The /compare hub, built on the design system (tokens + shared components in
+// app/components/marketing). The previous version is in
+// design-archive/compare-hub-2026-12-12.
+
+const caslon = Libre_Caslon_Text({
+  variable: "--font-playfair", // the name the font tokens read
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  weight: ["400"],
   display: "swap",
 });
-
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
+const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   title: "Gatherwise Alternatives & Comparisons for Event Planners",
@@ -31,93 +32,60 @@ const SIGNUP = "https://app.gatherwise.io/login?m=signup";
 
 export default function Page() {
   return (
-    <div className={`${cormorant.variable} ${dmSans.variable} ${styles.page}`}>
-      <header className={styles.header}>
-        <div className={styles.brand}>
-          <GatherwiseLogo />
-          <span className={styles.brandTag}>Comparisons</span>
-        </div>
-        <nav className={styles.nav}>
-          <Link href="/" className={styles.navLink}>
-            Home
-          </Link>
-          <a href={SIGNUP} className={styles.btnPrimary}>
-            Start free trial
-          </a>
-        </nav>
-      </header>
+    <div className={`${caslon.variable} ${dmSans.variable} ${s.page}`} data-theme="gatherwise">
+      <SimpleHeader
+        section="Comparisons"
+        links={[{ label: "Home", href: "/" }]}
+        action={{ label: "Start free trial", href: SIGNUP }}
+      />
 
       <main>
-        <section className={styles.hero}>
-          <div className={styles.heroInner}>
-            <div className={styles.eyebrow}>Compare</div>
-            <h1 className={styles.heroTitle}>
-              Looking for an alternative to the tool you are on?{" "}
-              <span className={styles.heroTitleGold}>Start here.</span>
+        <section className={s.hero}>
+          <div className={s.wrap}>
+            <h1 className={s.title}>
+              Looking for an alternative to the tool you are on? <span className={s.accent}>Start here.</span>
             </h1>
-            <p className={styles.heroLede}>
-              Six honest, side-by-side comparisons — what each tool genuinely
-              does well, where it stops, and what Gatherwise covers instead.
-              Every feature table reflects publicly available information as of
-              mid-2026.
+            <p className={s.lede}>
+              Six honest, side-by-side comparisons — what each tool genuinely does well, where it stops, and what
+              Gatherwise covers instead. Every feature table reflects publicly available information as of mid-2026.
             </p>
           </div>
         </section>
 
-        <section className={styles.list}>
-          <div className={styles.listInner}>
-            <div className={styles.grid}>
-              {competitors.map((competitor) => (
-                <Link
-                  key={competitor.slug}
-                  href={`/compare/${competitor.slug}`}
-                  className={shared.moreCard}
-                >
-                  <span className={shared.moreCategory}>
-                    {competitor.category}
-                  </span>
-                  <h2 className={shared.moreName}>
-                    Gatherwise vs {competitor.name}
-                  </h2>
-                  <p className={shared.moreText}>{competitor.summary}</p>
-                  <span className={shared.moreLink}>
-                    {competitor.name} alternative
-                  </span>
-                </Link>
-              ))}
-            </div>
+        <section className={s.list} aria-label="Comparisons">
+          <div className={s.wrap}>
+            <CardGrid
+              items={competitors.map((c) => ({
+                href: `/compare/${c.slug}`,
+                label: c.category,
+                title: (
+                  <>
+                    Gatherwise <span className={s.vs}>vs</span> {c.name}
+                  </>
+                ),
+                text: c.summary,
+                cta: `${c.name} alternative`,
+              }))}
+            />
           </div>
         </section>
 
-        <section className={styles.cta}>
-          <div className={styles.ctaInner}>
-            <h2 className={styles.ctaTitle}>Still deciding?</h2>
-            <p className={styles.ctaText}>
-              Bring one live event across and see how it feels. Effortless event
-              planning starts here.
-            </p>
-            <a href={SIGNUP} className={styles.btnGold}>
-              Start free trial
-            </a>
-            <p className={styles.ctaFine}>Cancel anytime</p>
-          </div>
-        </section>
+        <CtaBand
+          title="Still deciding?"
+          text="Bring one live event across and see how it feels. Effortless event planning starts here."
+          action={{ label: "Start free trial", href: SIGNUP }}
+          note="Cancel anytime"
+        />
       </main>
 
-      <footer className={styles.footer}>
-        <span>
-          © <span data-current-year="">{new Date().getFullYear()}</span> Gatherwise. All competitor names are trademarks of their
-          respective owners; comparisons based on publicly available
-          information.
-        </span>
-        <span>
-          <a href="#cookie-settings" style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 3 }}>
-            Cookie settings
-          </a>
-          {"  ·  "}Effortless event planning starts here.
-        </span>
-      </footer>
+      <SimpleFooter
+        owner="Gatherwise, Inc."
+        note="All competitor names are trademarks of their respective owners; comparisons based on publicly available information."
+        links={[{ label: "Cookie settings", href: "#cookie-settings" }]}
+        tagline="Effortless event planning starts here."
+      />
 
+      <CurrentYear />
       <SoftwareApplicationJsonLd />
     </div>
   );

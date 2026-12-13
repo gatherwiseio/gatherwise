@@ -1,0 +1,7 @@
+/* /features/* (FeatureLanding): page-level bits only; sections are shared components. */
+.page {
+  background: var(--gw-color-surface);
+  color: var(--gw-color-text);
+  font-family: var(--gw-font-text);
+}
+.page ::selection { background: var(--gw-sand-125); }

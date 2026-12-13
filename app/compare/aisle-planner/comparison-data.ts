@@ -70,7 +70,7 @@ export const comparisonGroups: ComparisonGroup[] = [
         capability: "Client login without a password",
         detail: "One link, no account to set up",
         gatherwise: { kind: "yes" },
-        aislePlanner: { kind: "no", note: "Password login required" },
+        aislePlanner: { kind: "no", note: "Password login" },
       },
     ],
   },

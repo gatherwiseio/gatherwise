@@ -1,0 +1,28 @@
+/* FAQ rows: tokens only. */
+.list { border-top: 1px solid var(--gw-color-border); }
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--gw-space-4) var(--gw-space-8);
+  padding: var(--gw-space-7) 0;
+  border-bottom: 1px solid var(--gw-color-border);
+}
+.q {
+  margin: 0;
+  font-family: var(--gw-font-heading);
+  font-weight: var(--gw-weight-400);
+  font-size: clamp(19px, 1.7vw, 22px);
+  line-height: 1.3;
+  color: var(--gw-color-text-heading);
+  text-wrap: balance;
+}
+.a {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--gw-color-text-muted);
+  text-wrap: pretty;
+}
+@media (max-width: 860px) {
+  .item { grid-template-columns: minmax(0, 1fr); padding: var(--gw-space-6) 0; }
+}

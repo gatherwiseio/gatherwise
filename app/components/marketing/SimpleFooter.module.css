@@ -1,0 +1,71 @@
+/* Simple footer: tokens only; always on the dark band. */
+.footer {
+  background: var(--gw-color-surface-inverse);
+  color: var(--gw-color-on-inverse-muted);
+  padding: var(--gw-space-7) var(--gw-layout-gutter);
+  font-size: var(--gw-type-small-size);
+  line-height: 1.6;
+}
+.inner {
+  max-width: var(--gw-layout-container);
+  margin: 0 auto;
+  padding-top: var(--gw-space-7);
+  border-top: 1px solid var(--gw-color-on-inverse-border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--gw-space-3) var(--gw-space-8);
+}
+.legal {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.owner {
+  margin: 0;
+  color: var(--gw-color-on-inverse-text);
+}
+.note {
+  margin: var(--gw-space-1) 0 0;
+}
+.meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gw-space-2) var(--gw-space-5);
+}
+.link {
+  color: var(--gw-color-on-inverse-text);
+  text-decoration: underline;
+  text-decoration-color: var(--gw-color-on-inverse-border);
+  text-underline-offset: 3px;
+  transition: color var(--gw-motion-hover) ease, text-decoration-color var(--gw-motion-hover) ease;
+}
+.link:focus-visible {
+  outline: none;
+  box-shadow: var(--gw-focus-ring);
+  border-radius: var(--gw-shape-tag);
+}
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    color: var(--gw-color-on-inverse-heading);
+    text-decoration-color: currentColor;
+  }
+}
+
+/* touch screens: a 44px tall hit area without changing the look */
+@media (pointer: coarse) {
+  .link { position: relative; }
+  .link::after { content: ""; position: absolute; inset: -12px -4px; }
+}
+
+/* noteInline: the note on the copyright's line, after a dot */
+.inline { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--gw-space-2); }
+.inline .note { margin: 0; }
+.inline .note::before { content: "·"; margin-right: var(--gw-space-2); }
+/* phones: when the note wraps to its own line, it drops the dot */
+@media (max-width: 560px) {
+  .inline { flex-direction: column; }
+  .inline .note::before { content: none; }
+}

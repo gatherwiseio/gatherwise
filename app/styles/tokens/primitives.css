@@ -1,0 +1,168 @@
+/* ============================================================================
+   Gatherwise tokens, layer 1 of 3: PRIMITIVES
+   ----------------------------------------------------------------------------
+   The raw palette, fonts and scales. Every value the site uses, named for what
+   it IS (brown-950, gold-400), never for where it goes.
+
+   Pages and components should not use these directly. They use the semantic
+   tokens in themes/*.css, which point at these. That indirection is what lets
+   a theme change the whole site by remapping one file.
+
+   Values measured from the live homepage (app/index_new).
+   ========================================================================== */
+
+:root {
+  /* Colour names: family + how dark it is, 0 (white) to 1000 (black),
+     from the shade's lightness (CIE L*). Gaps in the numbers leave room for
+     shades in between. */
+
+  /* ---- Brown: warm neutrals for text and dark grounds -------------------- */
+  --gw-brown-225: #c9bfae;
+  --gw-brown-230: #c8bfb1;
+  --gw-brown-290: #b5ada1;
+  --gw-brown-295: #b5ab9c;
+  --gw-brown-335: #a8a096;
+  --gw-brown-345: #a89e8f;
+  --gw-brown-365: #a39887;
+  --gw-brown-385: #9d9384;
+  --gw-brown-390: #9a9286;
+  --gw-brown-435: #8f877b;
+  --gw-brown-440: #8f8678;
+  --gw-brown-445: #8c8479;
+  --gw-brown-455: #8a8174;
+  --gw-brown-460: #8a8073;
+  --gw-brown-540: #756c60;
+  --gw-brown-565: #6f665a;
+  --gw-brown-570: #6b665e;
+  --gw-brown-575: #6b645a;
+  --gw-brown-640: #5c544a;
+  --gw-brown-705: #4a453e;
+  --gw-brown-710: #4a443c;
+  --gw-brown-760: #3d3833;
+  --gw-brown-770: #3a362f;
+  --gw-brown-785: #3a332b;
+  --gw-brown-840: #2a2723;
+  --gw-brown-900: #1e1b18;
+
+  /* ---- Sand: warm lights for grounds and hairlines ----------------------- */
+  --gw-sand-0: #ffffff;
+  --gw-sand-15: #fdfaf4;
+  --gw-sand-20: #fcfaf5;
+  --gw-sand-25: #faf7f1;
+  --gw-sand-30: #faf6ee;
+  --gw-sand-55: #f6efe0;
+  --gw-sand-60: #f4efe5;
+  --gw-sand-65: #f7eedd;
+  --gw-sand-70: #f3eee5;
+  --gw-sand-75: #f3ecdf;
+  --gw-sand-80: #f0eadf;
+  --gw-sand-85: #efe8dc;
+  --gw-sand-90: #efe8db;
+  --gw-sand-95: #efe7d8;
+  --gw-sand-100: #ece5d9;
+  --gw-sand-105: #ebe4d8;
+  --gw-sand-110: #ebe3d4;
+  --gw-sand-115: #f1e2c6;
+  --gw-sand-120: #e9e2d6;
+  --gw-sand-125: #f2dfbf;
+  --gw-sand-130: #e9dfcd;
+  --gw-sand-135: #e7dfd1;
+  --gw-sand-140: #e3dccf;
+  --gw-sand-145: #ead9bd;
+  --gw-sand-150: #e2d9cb;
+  --gw-sand-155: #e4d8c3;
+  --gw-sand-160: #d9d0c1;
+  --gw-sand-170: #d9cdb8;
+
+  /* ---- Gold -------------------------------------------------------------- */
+  --gw-gold-255: #e3ae62;
+  --gw-gold-300: #d9a04f;
+  --gw-gold-305: #c9a370;
+  --gw-gold-320: #c4a066;
+  --gw-gold-370: #b8935f;
+  --gw-gold-435: #a8823f;
+  --gw-gold-560: #8a5f28;
+  /* sage: the app's positive state (a task visible to clients, a paid line) */
+  --gw-sage-50: #eef3ea;
+  --gw-sage-200: #c9d6c3;
+  --gw-sage-700: #4a6248;
+
+  /* ---- Khaki: muted golds for use on dark grounds ------------------------ */
+  --gw-khaki-250: #d4b483;
+  --gw-khaki-295: #c9a878;
+
+  /* ---- Red --------------------------------------------------------------- */
+  --gw-red-610: #a2382b;
+
+  /* ---- Black (masks only) ------------------------------------------------ */
+  --gw-black-1000: #000000;
+
+  /* ---- Channels, for colours used with transparency: rgb(var(--x-rgb) / .5) */
+  --gw-brown-840-rgb: 42 39 35;
+  --gw-brown-900-rgb: 30 27 24;
+  --gw-gold-300-rgb: 217 160 79;
+  --gw-khaki-250-rgb: 212 180 131;
+  --gw-sand-0-rgb: 255 255 255;
+  --gw-sand-55-rgb: 246 239 224;
+  --gw-sand-75-rgb: 243 236 223;
+
+  /* ---- Font sizes ------------------------------------------------------- */
+  --gw-size-12: 12px;
+  --gw-size-13: 13px;
+  --gw-size-13-5: 13.5px;
+  --gw-size-14-5: 14.5px;
+  --gw-size-16: 16px;
+  --gw-size-16-5: 16.5px;
+  --gw-size-17: 17px;
+  --gw-size-20: 20px;
+  --gw-size-22: 22px;
+  --gw-size-fluid-48: clamp(32px, 3.6vw, 48px);
+  --gw-size-fluid-60: clamp(40px, 4.1vw, 60px);
+  --gw-size-fluid-64: clamp(36px, 5vw, 64px);
+  --gw-size-fluid-84: clamp(42px, 6vw, 84px);
+
+  /* ---- Font weights ----------------------------------------------------- */
+  --gw-weight-400: 400;
+  --gw-weight-500: 500;
+  --gw-weight-600: 600;
+  --gw-weight-700: 700;
+
+  /* ---- Spacing (4px base) ----------------------------------------------- */
+  --gw-space-1: 4px;
+  --gw-space-2: 8px;
+  --gw-space-3: 12px;
+  --gw-space-4: 16px;
+  --gw-space-5: 20px;
+  --gw-space-6: 24px;
+  --gw-space-7: 28px;
+  --gw-space-8: 32px;
+  --gw-space-10: 40px;
+  --gw-space-12: 48px;
+  --gw-space-16: 64px;
+
+  /* ---- Radii ------------------------------------------------------------ */
+  --gw-radius-4: 4px;
+  --gw-radius-5: 5px;
+  --gw-radius-8: 8px;
+  --gw-radius-12: 12px;
+  --gw-radius-14: 14px;
+  --gw-radius-18: 18px;
+  --gw-radius-full: 999px;
+
+  /* ---- Easing and durations --------------------------------------------- */
+  --gw-ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --gw-ms-150: 150ms;
+  --gw-ms-160: 160ms;
+  --gw-ms-200: 200ms;
+}
+
+/* ---- Font families ------------------------------------------------------ */
+/* Loaded with next/font: --font-playfair is Libre Caslon Text (the variable
+   name is historical), --font-dm-sans is DM Sans. next/font defines those on a
+   class on the page wrapper, so these are re-declared on every themed element
+   (the wrapper carries data-theme) to pick them up there. */
+:root,
+[data-theme] {
+  --gw-font-serif: var(--font-playfair), "Libre Caslon Text", Georgia, serif;
+  --gw-font-sans: var(--font-dm-sans), "DM Sans", Helvetica, Arial, sans-serif;
+}

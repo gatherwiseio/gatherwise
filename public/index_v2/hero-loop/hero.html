@@ -920,6 +920,13 @@ function rectSV(st){const xs=[106,150,194];let g=`<rect x="76" y="80" width="148
   xs.forEach((x,k)=>{g+=`<text class="snum" x="${x}" y="100">${k+1}</text><text class="snum" x="${x}" y="132">${6-k}</text>`});
   [0,1,2].forEach((k,j)=>g+=chip(xs[j],58,0,ini(st[k]),"b"));[5,4,3].forEach((k,j)=>g+=chip(xs[j],174,0,ini(st[k]),j===2?"p":"b"));
   return `<svg viewBox="0 0 300 232">${g}</svg>`}
+// ?seat=new (the live homepage): every table is a rectangle or a round, which reads more easily
+function rectNSV(st){const N=st.length,top=Math.ceil(N/2),bot=N-top,gap=44,w=Math.max(top,1)*gap+16,x0=150-w/2;
+  let g=`<rect x="${x0}" y="80" width="${w}" height="72" fill="#F2E9D8" stroke="#1F2A36" stroke-width="2.5"/>`;
+  const xs=n=>Array.from({length:n},(_,k)=>150+(k-(n-1)/2)*gap);
+  xs(top).forEach((x,j)=>{const n=st[j];g+=`<text class="snum" x="${x}" y="100">${j+1}</text>`+(n&&n!=="?"?chip(x,58,0,ini(n),["b","g","p"][j%3]):emptyChip(x,58,0))});
+  xs(bot).forEach((x,j)=>{const k=N-1-j,n=st[k];g+=`<text class="snum" x="${x}" y="132">${k+1}</text>`+(n&&n!=="?"?chip(x,174,0,ini(n),["g","p","b"][j%3]):emptyChip(x,174,0))});
+  return `<svg viewBox="0 0 300 232">${g}</svg>`}
 function serpSV(st,cols,isNew){const cx=40,cy=116,R=150,r=92,rad=d=>d*Math.PI/180,P=(rr,d)=>[cx+rr*Math.cos(rad(d)),cy+rr*Math.sin(rad(d))];
   const o1=P(R,-44),o2=P(R,44),i2=P(r,44),i1=P(r,-44);
   let g=`<path d="M${f1(o1[0])} ${f1(o1[1])} A${R} ${R} 0 0 1 ${f1(o2[0])} ${f1(o2[1])} L${f1(i2[0])} ${f1(i2[1])} A${r} ${r} 0 0 0 ${f1(i1[0])} ${f1(i1[1])}Z" fill="#E9DCC3" stroke="#1F2A36" stroke-width="2.5"/>`;
@@ -930,7 +937,9 @@ function roundSV(st){let g=`<circle cx="150" cy="116" r="48" fill="#F2E9D8" stro
   st.forEach((n,k)=>{const d=-90+k*360/N,a=d*Math.PI/180,x=150+78*Math.cos(a),y=116+78*Math.sin(a),nx=150+30*Math.cos(a),ny=116+30*Math.sin(a);
     g+=`<text class="snum" x="${f1(nx)}" y="${f1(ny)}">${k+1}</text>`+(n&&n!=="?"?chip(f1(x),f1(y),d+90,ini(n),["b","g","p","b","g"][k%5]):emptyChip(f1(x),f1(y),d+90))});
   return `<svg viewBox="0 0 300 232">${g}</svg>`}
-const SVW=[st=>rectSV(st)+ctl("Rectangle",["Size",72,"×",36],0,"Top",3),st=>serpSV(st,["g","g","g","g"])+ctl("Serpentine",["Radius",75,"/",29],0,"Outer",3),
+const SEATNEW=new URLSearchParams(location.search).get("seat")==="new";
+const SVW=SEATNEW?[st=>rectSV(st)+ctl("Rectangle",["Size",72,"×",36],0,"Top",3),st=>rectNSV(st)+ctl("Rectangle",["Size",60,"×",30],0,"Top",2),
+ st=>roundSV(st)+ctl("Round",["Diameter",60],0,"Seats",4),st=>roundSV(st)+ctl("Round",["Diameter",60],0,"Seats",5),st=>rectNSV(st)+ctl("Rectangle",["Size",72,"×",36],0,"Top",3),st=>roundSV(st)+ctl("Round",["Diameter",60],0,"Seats",5)]:[st=>rectSV(st)+ctl("Rectangle",["Size",72,"×",36],0,"Top",3),st=>serpSV(st,["g","g","g","g"])+ctl("Serpentine",["Radius",75,"/",29],0,"Outer",3),
  st=>serpSV(st,["b","b","g","p"],true)+ctl("Serpentine",["Radius",75,"/",29],0,"Outer",3),st=>roundSV(st)+ctl("Round",["Diameter",60],0,"Seats",5),st=>roundSV(st)+ctl("Round",["Diameter",60],0,"Seats",5),st=>roundSV(st)+ctl("Round",["Diameter",60],0,"Seats",5)];
 document.getElementById("sgrid").innerHTML=`<div class="gpanel">${GL.map(n=>`<div class="gpr"><span class="grip">⋮⋮</span>${n}<svg class="i" data-i="chair"></svg></div>`).join("")}</div>`+
  T.map(([name,st],ti)=>`<div class="tbl"><h6>${name}<small>${st.filter(x=>x&&x!=="?").length} of ${st.length} seated</small></h6><div class="lv">${st.map((x,i)=>`<div class="seat"><em>${i+1}</em>${seat(x)}</div>`).join("")}<div class="tfoot"><span>Add seat</span><span>Remove seat</span></div></div><div class="svw"><div class="cv">${SVW[ti](st)}</div></div></div>`).join("");
@@ -940,15 +949,21 @@ document.querySelectorAll("svg[data-i]").forEach(s=>{const ph=PH.has(s.dataset.i
 
 /* loop */
 const names=["Leads","Proposals","Contracts","Timeline","Budget","Guests","Seating","Floor plans & 3D"];
-const ORDER=new URLSearchParams(location.search).get("all")==="1"?[0,1,2,3,4,5,6,7]:[0,1,2,3,5,6,7];
+let ORDER=new URLSearchParams(location.search).get("all")==="1"?[0,1,2,3,4,5,6,7]:[0,1,2,3,5,6,7];
+// ?first=floor (the live homepage): open on the floor plan, the most visual screen
+if(new URLSearchParams(location.search).get("first")==="floor")ORDER=[7,...ORDER.filter(k=>k!==7)];
 const dur=[4400,7400,5800,6200,5600,4400,4400,5200];
+// ?only=budget (a /features page): play just those screens on repeat (comma-separated, e.g. only=seating,floor), each holding its finished state a little longer
+const ONLY=(new URLSearchParams(location.search).get("only")||"").split(",").map(q=>q.trim().toLowerCase()).filter(Boolean).map(q=>names.findIndex(n=>n.toLowerCase().startsWith(q))).filter(i=>i>=0);
+if(ONLY.length){ORDER=ONLY;ONLY.forEach(i=>{dur[i]+=2000})}
+if(SEATNEW)dur[6]=5000;
 const stage=document.getElementById("stage"),fit=document.getElementById("fit"),win=document.getElementById("win");
 const scenes=[...win.querySelectorAll(".scene")];
 const steps=document.getElementById("steps");
 steps.innerHTML=ORDER.map(i=>`<li><button type="button" data-i="${i}">${names[i]}</button></li>`).join("");
 const btns=[...steps.querySelectorAll("button")];
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let cur=0,timer=null,ts=[],visible=true,S=1;
+let cur=ORDER[0],timer=null,ts=[],visible=true,S=1;
 // ?outline=1 (the live homepage): a crisp 1px outline round the app window and
 // rounder corners, both kept the same on-screen size whatever the scale; the
 // window is inset 1px so the outline is never clipped by the frame's edge
@@ -1017,7 +1032,7 @@ function show(i,auto){
     at(2700,()=>tP.classList.add("f"));typeIn(tP,2850);at(3600,()=>{tP.classList.remove("f");s.classList.add("c2")})}
   if(i===5){s.querySelectorAll(".gr:not(.h)").forEach((r,k)=>at(700+k*170,()=>r.classList.add("f")));
     s.querySelectorAll("[data-count]").forEach(el=>{el.textContent="0";at(700,()=>count(el,1900))})}
-  if(i===6){at(1900,()=>s.classList.add("sv"))}
+  if(i===6){if(SEATNEW){s.classList.add("sv");at(2600,()=>s.classList.remove("sv"))}else at(1900,()=>s.classList.add("sv"))}
   if(i===7){at(2000,()=>curTo(s,document.getElementById("v3")));at(2200,()=>{clk(s);s.classList.add("go")});at(2600,()=>{s.querySelector(".cur").style.opacity=0})}
   if(auto!==false&&!reduce&&visible&&!hover)timer=setTimeout(()=>show(nextOf(cur)),dur[i]);
   tell();
@@ -1043,7 +1058,7 @@ new IntersectionObserver(es=>{const v=es[0].isIntersecting;
   if(v&&!seen){seen=true;visible=true;stage.classList.remove("paused");show(cur);return}
   if(v===visible)return;visible=v;stage.classList.toggle("paused",!v);clearTimeout(timer);
   if(v&&!reduce&&!hover)timer=setTimeout(()=>show(nextOf(cur)),2500)},{threshold:.15}).observe(stage);
-scenes[0].style.transition="none";visible=false;show(0);requestAnimationFrame(()=>requestAnimationFrame(()=>{scenes[0].style.transition=""}));
+scenes[cur].style.transition="none";visible=false;show(cur);requestAnimationFrame(()=>requestAnimationFrame(()=>{scenes[ORDER[0]].style.transition=""}));
 }
 </script>
 </body>

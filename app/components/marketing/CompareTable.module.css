@@ -1,0 +1,230 @@
+/* Comparison table: tokens only. */
+.frame {
+  background: var(--gw-color-surface);
+  border: 1px solid var(--gw-color-border);
+  border-radius: var(--gw-card-radius);
+  overflow: hidden;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.colFeature { width: 52%; }
+.colProduct { width: 24%; }
+
+.headFeature,
+.headProduct {
+  padding: var(--gw-space-5) var(--gw-space-6);
+  text-align: left;
+  font-size: var(--gw-type-eyebrow-size);
+  font-weight: var(--gw-type-eyebrow-weight);
+  letter-spacing: var(--gw-type-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--gw-color-text-muted);
+  border-bottom: 1px solid var(--gw-color-border);
+}
+/* product names: larger, in the serif */
+.headProduct {
+  font-family: var(--gw-font-heading);
+  font-size: var(--gw-size-20);
+  font-weight: var(--gw-weight-400);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--gw-color-text-heading);
+}
+
+/* columns, as on the old page: a rule between them, our column faintly warm */
+.colUs,
+.colThem,
+.absent { border-left: 1px solid var(--gw-color-border); }
+/* a feature the product doesn't have: a muted grey cell */
+.absent { background: rgb(var(--gw-brown-900-rgb) / 0.025); } /* the old page's grey */
+
+/* group titles: a full-width linen band set like the "Capability" heading,
+   ruled above and below so it reads as part of the table */
+.group {
+  padding: 12px var(--gw-space-6);
+  text-align: left;
+  font-size: var(--gw-type-eyebrow-size);
+  font-weight: var(--gw-type-eyebrow-weight);
+  letter-spacing: var(--gw-type-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--gw-color-text-accent);
+  background: var(--gw-color-surface-alt);
+  border-bottom: 1px solid var(--gw-color-border);
+}
+tbody + tbody .group { border-top: 1px solid var(--gw-color-border); }
+
+.row + .row .feature,
+.row + .row .cell { border-top: 1px solid var(--gw-color-border-subtle); }
+
+.feature {
+  padding: var(--gw-space-4) var(--gw-space-6);
+  text-align: left;
+  vertical-align: middle;
+  font-size: 15px;
+  font-weight: var(--gw-weight-600);
+  line-height: 1.4;
+  color: var(--gw-color-text-strong);
+}
+.detail {
+  display: block;
+  margin-top: 3px;
+  font-size: var(--gw-type-small-size);
+  font-weight: var(--gw-weight-400);
+  line-height: 1.45;
+  color: var(--gw-color-text-muted);
+}
+.cell {
+  padding: var(--gw-space-4) var(--gw-space-6);
+  vertical-align: middle;
+  font-size: var(--gw-type-ui-size);
+  color: var(--gw-color-text);
+}
+.absent { color: var(--gw-brown-385); } /* the old page's soft grey for notes */
+.value {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--gw-space-2) var(--gw-space-3);
+}
+.mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: var(--gw-type-label-size);
+  line-height: 1;
+}
+.yes { background: var(--gw-color-action); color: var(--gw-color-surface); } /* as on the homepage table */
+/* as on the old page: a faint ring and a pale dash */
+.no { border: 1px solid rgb(var(--gw-brown-900-rgb) / 0.18); color: var(--gw-brown-290); }
+.note { font-size: 14px; line-height: 1.35; }
+/* inlineNotes: wider product columns, and the note stays beside its mark,
+   vertically centred on it, instead of wrapping underneath */
+.inline .colFeature { width: 34%; }
+.inline .colProduct { width: 33%; }
+.inline .cell { padding-inline: var(--gw-space-5); }
+.inline .value { flex-wrap: nowrap; }
+@media (min-width: 1200px) {
+  .inline .note { white-space: nowrap; }
+}
+.price { line-height: 1.5; }
+.price b { font-weight: var(--gw-weight-600); color: var(--gw-color-text-heading); }
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .colFeature { width: 50%; }
+  .colProduct { width: 25%; }
+  .headFeature,
+  .headProduct { padding: var(--gw-space-4) var(--gw-space-3); }
+  .headFeature { letter-spacing: 0.06em; font-size: 11px; }
+  .headProduct { font-size: var(--gw-type-body-size); }
+  .headFeature { padding-left: var(--gw-space-4); }
+  .group { padding: 10px var(--gw-space-4); letter-spacing: 0.12em; }
+  .feature { padding: var(--gw-space-3) var(--gw-space-3) var(--gw-space-3) var(--gw-space-4); font-size: 14px; }
+  .detail { font-size: 12.5px; }
+  .cell { padding: var(--gw-space-3); font-size: var(--gw-type-label-size); }
+  .note { font-size: 12.5px; }
+}
+/* small phones: narrower feature column so both product names fit whole */
+@media (max-width: 420px) {
+  .colFeature { width: 44%; }
+  .colProduct { width: 28%; }
+  .headProduct { padding-inline: var(--gw-space-2); font-size: var(--gw-type-ui-size); }
+  .cell { padding-inline: var(--gw-space-2); }
+}
+@media (max-width: 360px) {
+  .colFeature { width: 42%; }
+  .colProduct { width: 29%; }
+  .headProduct { padding-inline: var(--gw-space-1); font-size: var(--gw-type-label-size); }
+  .cell { padding-inline: var(--gw-space-1); }
+  .feature { hyphens: auto; }
+  .detail { hyphens: manual; }
+}
+
+/* ---- phones: collapsible groups in place of the table ---------------- */
+.phone { display: none; }
+@media (max-width: 640px) {
+  .frame { display: none; }
+  /* one card, like the table */
+  .phone {
+    display: block;
+    background: var(--gw-color-surface);
+    border: 1px solid var(--gw-color-border);
+    border-radius: var(--gw-card-radius);
+    overflow: hidden;
+  }
+}
+.pSummary {
+  margin: 0;
+  padding: 12px var(--gw-space-4);
+  font-size: var(--gw-type-eyebrow-size);
+  font-weight: var(--gw-type-eyebrow-weight);
+  letter-spacing: var(--gw-type-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--gw-color-text-accent);
+  background: var(--gw-color-surface-alt);
+  border-top: 1px solid var(--gw-color-border);
+  border-bottom: 1px solid var(--gw-color-border);
+}
+.pRows > .pRow:first-child { border-top: 0; }
+
+.pCols,
+.pRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px 72px;
+  column-gap: var(--gw-space-2);
+  align-items: center;
+  padding: 0 var(--gw-space-4);
+}
+.pCols {
+  padding-top: var(--gw-space-3);
+  padding-bottom: var(--gw-space-2);
+  font-family: var(--gw-font-heading);
+  font-size: var(--gw-type-label-size);
+  color: var(--gw-color-text-heading);
+}
+.pCols > span:not(:first-child),
+.pRow > span:not(:first-child) { text-align: center; justify-self: center; }
+.pRows { list-style: none; margin: 0; padding: 0; }
+.pRow { padding-top: var(--gw-space-3); padding-bottom: var(--gw-space-3); border-top: 1px solid var(--gw-color-border-subtle); }
+.pFeature {
+  font-size: var(--gw-type-ui-size);
+  font-weight: var(--gw-weight-600);
+  line-height: 1.35;
+  color: var(--gw-color-text-strong);
+}
+.pDetail {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--gw-type-label-size);
+  font-weight: var(--gw-weight-400);
+  line-height: 1.4;
+  color: var(--gw-color-text-muted);
+}
+.pCell { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
+.pAbsent { color: var(--gw-brown-385); } /* the table's soft grey */
+.pNote { font-size: 11.5px; line-height: 1.25; }
+/* the pricing row: the feature, then one line per product */
+.pRowPrice { grid-template-columns: minmax(0, 1fr); row-gap: var(--gw-space-2); }
+.pRowPrice > span:not(:first-child) { justify-self: stretch; text-align: left; }
+.pPriceLine { display: flex; gap: var(--gw-space-3); font-size: var(--gw-type-label-size); line-height: 1.45; color: var(--gw-color-text); }
+.pWho { flex: none; width: 80px; font-weight: var(--gw-weight-600); color: var(--gw-color-text-heading); }
+.pPrice b { font-weight: var(--gw-weight-600); color: var(--gw-color-text-heading); }
+@media (max-width: 360px) {
+  .pCols, .pRow { grid-template-columns: minmax(0, 1fr) 64px 64px; padding-inline: var(--gw-space-3); }
+  .pCols { font-size: 12px; }
+  .pRowPrice { grid-template-columns: minmax(0, 1fr); }
+}

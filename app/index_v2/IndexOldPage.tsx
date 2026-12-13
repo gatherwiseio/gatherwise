@@ -33,9 +33,10 @@ export const metadata: Metadata = {
   title: "Gatherwise | Built for Event & Wedding Planner Pros",
   description:
     "All-in-one event software for professional planners. Timelines, Layouts, Budget, Guests, Vendors, Contracts, Invoices, Sales, Proposals, Questionnaires, Floorplans, and more",
-  // This module backs both "/" and "/index_v2"; pointing the canonical at "/"
-  // tells Google the two URLs are one page and "/" is the one to index.
+  // The previous homepage, shown only at /index_old (app/index_old/page.tsx)
+  // for reference. Not for search: noindex, and left out of the sitemap.
   alternates: { canonical: "/" },
+  robots: { index: false, follow: false },
 };
 
 // --- Link map (from the handoff / gatherwise.io) ------------------------------

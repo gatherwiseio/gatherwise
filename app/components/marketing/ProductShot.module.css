@@ -1,0 +1,19 @@
+/* Product screenshot frame: tokens only (matches ProductLoop). */
+.shot {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--gw-color-border);
+  border-radius: var(--gw-radius-14);
+  background: var(--gw-color-surface-raised);
+}
+.img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(560px, 70vh);
+}
+@media (max-width: 560px) {
+  .shot { border-radius: 10px; }
+}

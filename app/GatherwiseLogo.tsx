@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-// The homepage header's wordmark (app/index_v2/page.tsx, LOGO). Shared by the
+// The homepage header's wordmark (app/index_v2/IndexOldPage.tsx, LOGO). Shared by the
 // /features, /compare, /cookies and /docs headers so every page shows the
 // same logo instead of a typeset "Gatherwise".
 export const LOGO_SRC =

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import FeaturePage from "../FeaturePage";
-import LayoutSwap from "../LayoutSwap";
+import FeatureLanding from "../FeatureLanding";
+import { ProductLoop } from "../../components/marketing/ProductLoop";
+
+// /features/seating on the design system: see ../FeatureLanding.tsx.
 
 const SLUG = "seating";
 const TITLE = "Wedding & Event Seating Chart Software | Gatherwise";
@@ -32,30 +34,27 @@ export const metadata: Metadata = {
   },
 };
 
+const details = [
+  { title: "Seat by name", text: "Every chair holds a guest, so the place cards and the kitchen list write themselves." },
+  { title: "Meal colors", text: "Counts per table read at a glance, so catering knows the room before service." },
+  { title: "Export & share", text: "Send the room as a branded PDF, or a live link the venue can keep open." },
+];
+
 export default function Page() {
   return (
-    <FeaturePage
+    <FeatureLanding
       slug={SLUG}
       eyebrow="Features · Seating & layout"
       title="Seating & layout"
       intro="Drag tables onto the room, seat guests by name, and color the seats by meal choice. Change the count and the chart changes with it — then export the room, or share a live link with the venue and the caterer."
-      screenshotSrc={`/images/features/${SLUG}.png`}
-      screenshotAlt="A Gatherwise seating chart with tables dragged onto a room layout, seats colored by meal choice"
-      heroMedia={<LayoutSwap eager />}
-      details={[
-        {
-          title: "Seat by name",
-          text: "Every chair holds a guest, so the place cards and the kitchen list write themselves.",
-        },
-        {
-          title: "Meal colors",
-          text: "Counts per table read at a glance, so catering knows the room before service.",
-        },
-        {
-          title: "Export & share",
-          text: "Send the room as a branded PDF, or a live link the venue can keep open.",
-        },
-      ]}
+      details={details}
+      media={
+        <ProductLoop
+          bleed
+          src="/index_v2/hero-loop/hero.html?tabs=off&hover=off&seat=new&only=seating,floor"
+          title="A Gatherwise seating chart with tables dragged onto a room layout, seats colored by meal choice"
+        />
+      }
     />
   );
 }

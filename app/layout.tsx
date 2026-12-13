@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { DM_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
+// Design tokens (primitives → gatherwise theme → components). See DESIGN.md.
+import "./styles/tokens.css";
 import Analytics from "./analytics";
 import CurrentYear from "./CurrentYear";
 

@@ -1,0 +1,161 @@
+/* ============================================================================
+   Gatherwise tokens, layer 2 of 3: SEMANTIC (theme "gatherwise")
+   ----------------------------------------------------------------------------
+   Tokens named for their JOB (text, surface, action, border…). This is what
+   pages and components use. A theme is just a different version of this file:
+   same token names, different primitives behind them.
+
+   How themes switch:
+     <html data-theme="gatherwise">   the default (also applies with no attribute)
+     <html data-theme="another">      a future theme: copy this file to
+                                       themes/another.css, change the right-hand
+                                       sides, and import it from tokens.css
+
+   Dark sections inside a light page:
+     <section data-surface="inverse">  remaps the same tokens for a dark band,
+                                       so a button, card or heading needs no
+                                       "on dark" variant: it just reads
+                                       --gw-color-text and gets the right value.
+   ========================================================================== */
+
+:root,
+[data-theme="gatherwise"] {
+  /* ---- Surfaces ---------------------------------------------------------- */
+  --gw-color-surface: var(--gw-sand-0);             /* default page and section ground */
+  --gw-color-surface-raised: var(--gw-sand-0);      /* cards */
+  --gw-color-surface-overlay: var(--gw-sand-0);     /* dialogs and pop-ups: always light */
+  --gw-color-surface-field: var(--gw-sand-0);       /* inputs and the email trial field: white on any ground */
+  --gw-color-surface-alt: var(--gw-sand-25);        /* alternating section ground */
+  --gw-color-surface-feature: var(--gw-sand-20);    /* a single highlighted band */
+  --gw-color-surface-sunken: var(--gw-sand-60);     /* inset panels, tracks, hover fills */
+  --gw-color-surface-inverse: var(--gw-brown-900);  /* dark bands: hero, mobile, close, footer */
+
+  /* ---- Text -------------------------------------------------------------- */
+  --gw-color-text-heading: var(--gw-brown-900);
+  --gw-color-text-strong: var(--gw-brown-840);
+  --gw-color-text: var(--gw-brown-710);
+  --gw-color-text-muted: var(--gw-brown-565);
+  --gw-color-text-subtle: var(--gw-brown-295);
+  --gw-color-text-accent: var(--gw-gold-560);       /* eyebrows, accent words, gold links */
+  --gw-color-positive-bg: var(--gw-sage-50);        /* positive state panels, e.g. "visible to clients" */
+  --gw-color-positive-border: var(--gw-sage-200);
+  --gw-color-positive-text: var(--gw-sage-700);     /* 6.3:1 on its panel */
+  --gw-color-text-on-action: var(--gw-brown-900);   /* text on the primary button */
+  --gw-color-text-error: var(--gw-red-610);
+
+  /* ---- Borders ----------------------------------------------------------- */
+  --gw-color-border: var(--gw-sand-120);
+  --gw-color-border-subtle: var(--gw-sand-85);
+  --gw-color-border-input: var(--gw-sand-150);
+  --gw-color-border-focus: var(--gw-khaki-295);
+  --gw-color-border-accent: var(--gw-gold-300);     /* featured plan, outline button */
+  --gw-color-border-strong: var(--gw-brown-900);    /* dark outlines */
+
+  /* ---- Actions ----------------------------------------------------------- */
+  --gw-color-action: var(--gw-gold-300);            /* primary button fill: the only gold fill */
+  --gw-color-action-hover: var(--gw-gold-255);
+  --gw-color-action-ghost-hover: var(--gw-sand-60);
+  --gw-color-action-strong: var(--gw-brown-900);    /* dark buttons, e.g. "Send message" */
+  --gw-color-action-strong-hover: var(--gw-brown-710);
+
+  /* ---- On a dark band (fixed: these never flip) -------------------------- */
+  --gw-color-on-inverse-heading: var(--gw-sand-75); /* headings and strong text on a dark band */
+  --gw-color-on-inverse-text: var(--gw-brown-230);  /* body text on a dark band */
+  --gw-color-on-inverse-muted: var(--gw-brown-345); /* small print on a dark band */
+  --gw-color-on-inverse-accent: var(--gw-khaki-250); /* the gold accent on a dark band */
+  --gw-color-on-inverse-eyebrow: var(--gw-khaki-295); /* eyebrow on a dark band */
+  --gw-color-on-inverse-border: rgb(var(--gw-sand-75-rgb) / 0.12);
+  --gw-color-on-inverse-fill: rgb(var(--gw-sand-75-rgb) / 0.07);
+
+  /* ---- Typography roles ------------------------------------------------- */
+  --gw-font-heading: var(--gw-font-serif);
+  --gw-font-text: var(--gw-font-sans);
+
+  --gw-type-hero-size: var(--gw-size-fluid-84);
+  --gw-type-hero-split-size: var(--gw-size-fluid-60);
+  --gw-type-hero-leading: 1.06;
+  --gw-type-hero-tracking: -0.025em;
+  --gw-type-display-size: var(--gw-size-fluid-64);
+  --gw-type-display-leading: 1.1;
+  --gw-type-display-tracking: -0.02em;
+  --gw-type-heading-size: var(--gw-size-fluid-48);
+  --gw-type-heading-leading: 1.12;
+  --gw-type-heading-tracking: -0.012em;
+  --gw-type-title-size: var(--gw-size-22);
+  --gw-type-title-leading: 1.5;
+  --gw-type-heading-weight: var(--gw-weight-400); /* Libre Caslon has no 500 */
+
+  --gw-type-card-title-size: var(--gw-size-16-5);
+  --gw-type-card-title-weight: var(--gw-weight-600);
+  --gw-type-lede-size: var(--gw-size-20);
+  --gw-type-lede-leading: 1.6;
+  --gw-type-body-lg-size: var(--gw-size-17);
+  --gw-type-body-size: var(--gw-size-16);
+  --gw-type-body-leading: 1.75;
+  --gw-type-ui-size: var(--gw-size-14-5);
+  --gw-type-ui-leading: 1.5;
+  --gw-type-small-size: var(--gw-size-13-5);
+  --gw-type-label-size: var(--gw-size-13);
+  --gw-type-eyebrow-size: var(--gw-size-12);
+  --gw-type-eyebrow-weight: var(--gw-weight-600);
+  --gw-type-eyebrow-tracking: 0.2em;
+
+  /* ---- Layout ----------------------------------------------------------- */
+  --gw-layout-container: 1180px;
+  --gw-layout-container-narrow: 940px;
+  --gw-layout-gutter: clamp(20px, 5vw, 72px);
+  --gw-layout-section-y: clamp(56px, 7vw, 100px);
+  --gw-layout-header-h: 76px;
+
+  /* ---- Shape ------------------------------------------------------------ */
+  --gw-shape-control: var(--gw-radius-8);     /* buttons, inputs */
+  --gw-shape-field: var(--gw-radius-12);      /* the email trial field, product frame */
+  --gw-shape-card: var(--gw-radius-14);       /* cards, plans, dialogs */
+  --gw-shape-panel: var(--gw-radius-18);      /* large media panels */
+  --gw-shape-tag: var(--gw-radius-4);
+  --gw-shape-pill: var(--gw-radius-full);
+
+  /* ---- Elevation -------------------------------------------------------- */
+  --gw-elevation-dialog: 0 24px 60px -20px rgb(30 27 24 / 0.35);
+  --gw-elevation-media: 0 40px 120px -40px rgb(20 18 15 / 0.6);
+  --gw-elevation-float: 0 14px 34px -26px rgb(43 38 32 / 0.6);
+  --gw-focus-ring: 0 0 0 2px var(--gw-color-surface), 0 0 0 4px var(--gw-gold-560);
+
+  /* ---- Motion ----------------------------------------------------------- */
+  --gw-motion-ease: var(--gw-ease-out-quint);
+  --gw-motion-hover: var(--gw-ms-150);
+  --gw-motion-press: var(--gw-ms-160);
+  --gw-motion-enter: var(--gw-ms-200);
+  --gw-motion-press-scale: 0.97;
+
+  color-scheme: light;
+}
+/* reduced motion: buttons stay still when pressed */
+@media (prefers-reduced-motion: reduce) {
+  :root, [data-theme="gatherwise"] { --gw-motion-press-scale: 1; }
+}
+
+/* ---- Dark bands inside the light theme -------------------------------- */
+/* Only colours change; type, layout and shape stay the same. */
+[data-surface="inverse"] {
+  --gw-color-surface: var(--gw-color-surface-inverse);
+  --gw-color-surface-alt: var(--gw-color-surface-inverse);
+  --gw-color-surface-sunken: var(--gw-color-on-inverse-fill);
+  --gw-color-surface-raised: var(--gw-brown-840);
+
+  --gw-color-text-heading: var(--gw-color-on-inverse-heading);
+  --gw-color-text-strong: var(--gw-color-on-inverse-heading);
+  --gw-color-text: var(--gw-color-on-inverse-text);
+  --gw-color-text-muted: var(--gw-color-on-inverse-muted);
+  --gw-color-text-subtle: rgb(var(--gw-sand-55-rgb) / 0.7);
+  --gw-color-text-accent: var(--gw-color-on-inverse-accent);
+
+  --gw-color-border: var(--gw-color-on-inverse-border);
+  --gw-color-border-subtle: var(--gw-color-on-inverse-border);
+
+  --gw-color-action-ghost-hover: var(--gw-color-on-inverse-fill);
+  --gw-color-action-strong: var(--gw-color-on-inverse-heading);
+  --gw-color-action-strong-hover: var(--gw-sand-0);
+
+  color-scheme: dark;
+}

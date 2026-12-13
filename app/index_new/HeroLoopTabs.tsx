@@ -19,9 +19,9 @@ export default function HeroLoopTabs() {
       const header = document.querySelector<HTMLElement>("header[data-nav]");
       const hero = document.querySelector<HTMLElement>(".gwv3-hero");
       if (!header || !hero) return;
-      // The header goes dark only over the dark hero (the ?settings=yes
-      // "Dark" option); the light hero keeps the light header.
-      const isDarkHero = document.querySelector(".gwv4")?.getAttribute("data-theme") === "dark";
+      // The header goes dark only over a dark hero (data-hero-tone="dark");
+      // a light hero would keep the light header.
+      const isDarkHero = hero.getAttribute("data-hero-tone") === "dark";
       const dark = isDarkHero && hero.getBoundingClientRect().bottom > header.offsetHeight;
       if (header.classList.contains("is-dark") !== dark) header.classList.toggle("is-dark", dark);
     };

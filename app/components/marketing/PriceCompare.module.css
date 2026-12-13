@@ -1,0 +1,109 @@
+/* Price comparison, "lit and dimmed": tokens only. Sits on the linen ground. */
+.scenario {
+  margin: 0 0 var(--gw-space-5);
+  font-family: var(--gw-font-heading);
+  font-weight: var(--gw-weight-400);
+  font-size: clamp(21px, 1.9vw, 25px);
+  line-height: 1.25;
+  color: var(--gw-color-text-heading);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gw-space-4);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--gw-space-7);
+  border: 1px solid var(--gw-color-border-input);
+  border-radius: var(--gw-card-radius);
+}
+.us {
+  background: var(--gw-color-surface);
+  border-color: var(--gw-color-border);
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--gw-space-3);
+  padding-bottom: var(--gw-space-4);
+  margin-bottom: var(--gw-space-5);
+  border-bottom: 1px solid var(--gw-color-border-input);
+}
+.us .head { border-bottom: 2px solid var(--gw-color-action); }
+.plan {
+  font-size: var(--gw-type-eyebrow-size);
+  font-weight: var(--gw-type-eyebrow-weight);
+  letter-spacing: var(--gw-type-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--gw-color-text-muted);
+}
+.us .plan { color: var(--gw-eyebrow-color); }
+.price {
+  font-family: var(--gw-font-heading);
+  font-size: 40px;
+  line-height: 1;
+  color: var(--gw-color-text-heading);
+  white-space: nowrap;
+  font-variant-numeric: lining-nums;
+}
+.unit {
+  font-family: var(--gw-font-text);
+  font-size: 14px;
+  color: var(--gw-color-text-muted);
+}
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 11px;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--gw-color-text);
+}
+.out { color: var(--gw-brown-385); }
+.out .label {
+  text-decoration: line-through;
+  text-decoration-color: rgb(var(--gw-brown-900-rgb) / 0.25);
+}
+.mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: var(--gw-type-label-size);
+  line-height: 1;
+}
+.yes { background: var(--gw-color-action); color: var(--gw-color-surface); }
+.no { border: 1px solid rgb(var(--gw-brown-900-rgb) / 0.18); color: var(--gw-brown-290); }
+.foot {
+  /* pinned to the card's foot so both plans' lines sit level */
+  margin: auto 0 0;
+  padding-top: var(--gw-space-5);
+  font-size: var(--gw-type-small-size);
+  line-height: 1.5;
+  color: var(--gw-color-text-muted);
+}
+.note {
+  margin: var(--gw-space-6) 0 0;
+  max-width: 80ch;
+  font-size: var(--gw-type-ui-size);
+  line-height: 1.65;
+  color: var(--gw-color-text-muted);
+  text-wrap: pretty;
+}
+@media (max-width: 760px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: var(--gw-space-6) var(--gw-space-5); }
+  .price { font-size: 34px; }
+}

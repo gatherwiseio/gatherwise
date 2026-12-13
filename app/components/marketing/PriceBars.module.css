@@ -1,0 +1,63 @@
+/* Price bars: tokens only. */
+.card {
+  padding: var(--gw-space-7);
+  background: var(--gw-color-surface);
+  border: 1px solid var(--gw-color-border-input);
+  border-radius: var(--gw-card-radius);
+}
+.scenario {
+  margin: 0 0 var(--gw-space-6);
+  font-family: var(--gw-font-heading);
+  font-weight: var(--gw-weight-400);
+  font-size: var(--gw-size-22);
+  line-height: 1.3;
+  color: var(--gw-color-text-heading);
+  text-wrap: balance;
+}
+.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gw-space-5); }
+.bar {
+  display: grid;
+  grid-template-columns: minmax(150px, 13rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--gw-space-5);
+}
+.name {
+  font-size: var(--gw-type-ui-size);
+  font-weight: var(--gw-weight-600);
+  color: var(--gw-color-text-heading);
+}
+.sub {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--gw-type-label-size);
+  font-weight: var(--gw-weight-400);
+  color: var(--gw-color-text-muted);
+}
+.track { height: 14px; border-radius: var(--gw-shape-pill); background: var(--gw-color-surface-alt); overflow: hidden; }
+.fill { display: block; height: 100%; border-radius: inherit; background: var(--gw-brown-290); }
+.us .fill { background: var(--gw-color-action); }
+.price {
+  min-width: 6.5em;
+  text-align: right;
+  font-family: var(--gw-font-heading);
+  font-size: var(--gw-size-22);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--gw-color-text-heading);
+  white-space: nowrap;
+}
+.note {
+  margin: var(--gw-space-6) 0 0;
+  padding-top: var(--gw-space-5);
+  border-top: 1px solid var(--gw-color-border-subtle);
+  font-size: var(--gw-type-small-size);
+  line-height: 1.6;
+  color: var(--gw-color-text-muted);
+  text-wrap: pretty;
+}
+/* phones: name and price on one line, the bar under them */
+@media (max-width: 640px) {
+  .card { padding: var(--gw-space-5); }
+  .bar { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--gw-space-2); column-gap: var(--gw-space-3); }
+  .track { grid-column: 1 / -1; grid-row: 2; }
+  .price { min-width: 0; font-size: var(--gw-size-20); }
+}

@@ -1,0 +1,128 @@
+/* Link cards in the homepage feature-card style: tokens only.
+   Hover changes the border colour; cards never lift. */
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gw-space-3);
+}
+.item {
+  display: flex;
+}
+.card {
+  position: relative;
+  container-type: inline-size; /* titles size to the card's width */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gw-space-2);
+  padding: var(--gw-space-7);
+  background: var(--gw-card-bg);
+  border: 1px solid var(--gw-card-border);
+  border-radius: var(--gw-card-radius);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color var(--gw-motion-hover) ease,
+    background-color var(--gw-motion-hover) ease,
+    transform var(--gw-motion-press) var(--gw-motion-ease);
+}
+/* the title link covers the whole card */
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.link:focus-visible {
+  outline: none;
+}
+.card:has(.link:focus-visible) {
+  box-shadow: var(--gw-focus-ring);
+}
+/* a slight give when pressed; no lift */
+.card:has(.link:active) {
+  transform: scale(0.99);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card:has(.link:active) { transform: none; }
+}
+.label {
+  /* the homepage section label: small gold capitals */
+  font-size: var(--gw-type-eyebrow-size);
+  font-weight: var(--gw-type-eyebrow-weight);
+  letter-spacing: var(--gw-type-eyebrow-tracking);
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--gw-eyebrow-color);
+}
+.title {
+  margin: 0 0 var(--gw-space-1);
+  font-family: var(--gw-font-heading);
+  /* one line always: up to 23px, scaled down with the card so the longest
+     title ("Gatherwise vs Rock Paper Coin", ~14.5em) still fits */
+  font-size: min(23px, 6.8cqi);
+  font-weight: var(--gw-weight-400);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--gw-color-text-heading);
+}
+.text {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--gw-color-text-muted);
+  text-wrap: pretty;
+}
+.cta {
+  /* the homepage's "Try it free" link: dark words on a gold underline */
+  align-self: flex-start;
+  margin-top: var(--gw-space-4);
+  padding-bottom: 3px;
+  border-bottom: 2px solid var(--gw-color-action);
+  font-size: 15px;
+  font-weight: var(--gw-weight-600);
+  letter-spacing: 0.02em;
+  color: var(--gw-color-text-heading);
+  transition: color var(--gw-motion-hover) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    border-color: var(--gw-color-border-focus);
+    background: var(--gw-color-surface-alt);
+  }
+  .card:hover .cta {
+    color: var(--gw-color-text-accent);
+  }
+}
+/* three across only where the longest title fits near full size */
+@media (max-width: 1199px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .card { padding: var(--gw-space-5) var(--gw-space-4); }
+}
+@media (max-width: 640px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: var(--gw-space-5) var(--gw-space-4); }
+}
+
+/* optional icon above the title (the /features "More in Gatherwise" cards) */
+.ico {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--gw-space-3);
+  border-radius: 10px;
+  background: var(--gw-sand-65);
+}
+.ico svg { width: 22px; height: 22px; fill: var(--gw-color-text-accent); }
+.ico :global(.gwv4-ico-fill) { display: none; }
