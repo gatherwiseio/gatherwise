@@ -87,7 +87,7 @@ export default function FeaturePage({
                   Start free trial
                 </a>
                 <a
-                  href="https://calendly.com/alex-gatherwise/30min"
+                  href="https://app.gatherwise.io/book?host=alex&type=gatherwise-demo"
                   className={styles.btnGhost}
                   style={{ color: "var(--gw-ink)", borderColor: "rgb(var(--gw-ink-rgb) / 0.35)" }}
                 >
@@ -131,7 +131,7 @@ export default function FeaturePage({
                 Start free trial
               </a>
               <a
-                href="https://calendly.com/alex-gatherwise/30min"
+                href="https://app.gatherwise.io/book?host=alex&type=gatherwise-demo"
                 className={styles.btnGhost}
               >
                 Talk to a human first

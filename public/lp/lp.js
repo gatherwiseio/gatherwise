@@ -154,7 +154,7 @@
   document.querySelectorAll('a[data-call]').forEach(function (a) {
     a.addEventListener('click', function () {
       track('Contact', { content_name: concept });
-      // "Book a demo" (Calendly) click = OpenAI appointment_scheduled ("Demo call click" in Ads Manager).
+      // "Book a demo" (booking page) click = OpenAI appointment_scheduled ("Demo call click" in Ads Manager).
       if (window.oaiq) oaiq('measure', 'appointment_scheduled', { type: 'customer_action' });
     });
   });

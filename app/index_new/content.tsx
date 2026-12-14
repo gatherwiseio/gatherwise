@@ -8,7 +8,7 @@ import { STACK_ANIMATION_HTML } from "../index_v2/stackAnimation";
 // ---- Links -------------------------------------------------------------------
 export const SIGNUP = "https://app.gatherwise.io/login?m=signup";
 export const LOGIN = "https://app.gatherwise.io/login";
-export const DEMO = "https://calendly.com/alex-gatherwise/30min";
+export const DEMO = "https://app.gatherwise.io/book?host=alex&type=gatherwise-demo";
 // Legal pages will live on the app subdomain.
 const PRIVACY = "https://app.gatherwise.io/legal?tab=privacy";
 const TERMS = "https://app.gatherwise.io/legal?tab=terms";
