@@ -545,9 +545,15 @@ export const footer = {
     {
       title: "Product",
       links: [
-        { label: "Smart timelines", href: "#timelines" },
-        { label: "Seating & layouts", href: "#main" },
-        { label: "Proposals & invoicing", href: "#sales" },
+        // Real links, not section anchors: these are the feature pages' only
+        // inbound links from outside /features, and Google won't crawl them without.
+        { label: "Smart timelines", href: "/features/timeline" },
+        { label: "Seating & layouts", href: "/features/seating" },
+        { label: "Tasks & reminders", href: "/features/tasks" },
+        { label: "Invoicing", href: "/features/invoicing" },
+        { label: "Budgets", href: "/features/budget" },
+        { label: "Vendor management", href: "/features/vendors" },
+        { label: "PDFs & live pages", href: "/features/exports" },
         { label: "All features", href: "#everything" },
         { label: "Mobile app", href: "#mobile" },
       ],
@@ -558,6 +564,7 @@ export const footer = {
         { label: "Pricing", href: "#pricing" },
         { label: "Support", href: "mailto:support@gatherwise.io", dialog: "support" as const },
         { label: "FAQ", href: "#faq" },
+        { label: "Help docs", href: "/docs" },
         { label: "Compare alternatives", href: "/compare" },
         demo("Book a demo"),
       ],
