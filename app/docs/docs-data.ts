@@ -98,6 +98,40 @@ async function fetchRawArticles(): Promise<RawArticle[]> {
   return rows.filter((r): r is RawArticle => r !== null && r.content.length > 0);
 }
 
+// ------------------------------------------------------------ site edits
+
+// Wording fixed on gatherwise.io only, without touching the Bubble articles.
+// Scheduling moved from My account to Dashboard → Resources → Scheduling, so
+// its three articles move to the Dashboard section and their directions say
+// so. Each rule matches across the line breaks and spacing in Bubble's HTML.
+const SCHEDULING_SLUGS = new Set(["scheduling", "google-calendar-integration", "zoom-integration"]);
+const S = "\\s*";
+const SCHEDULING_EDITS: [RegExp, string][] = [
+  [
+    new RegExp(`under your avatar menu${S}→${S}<strong>My account${S}→${S}Scheduling</strong>`, "g"),
+    "on your <strong>Dashboard</strong>, under <strong>Resources → Scheduling</strong>",
+  ],
+  [
+    new RegExp(`<strong>My account${S}→${S}Scheduling${S}→${S}Settings</strong>`, "g"),
+    "<strong>Dashboard → Resources → Scheduling → Settings</strong>",
+  ],
+  [
+    new RegExp(`open your account menu, choose${S}<strong>My account</strong>${S}and go to${S}<strong>Scheduling</strong>`, "g"),
+    "open your <strong>Dashboard</strong> and go to <strong>Resources</strong> → <strong>Scheduling</strong>",
+  ],
+  [
+    new RegExp(`<strong>My account</strong>${S}→${S}<strong>Scheduling</strong>`, "g"),
+    "<strong>Dashboard</strong> → <strong>Resources</strong> → <strong>Scheduling</strong>",
+  ],
+];
+
+function applySiteEdits(r: RawArticle): RawArticle {
+  if (!SCHEDULING_SLUGS.has(r.slug ?? r.bubbleKey)) return r;
+  let content = r.content;
+  for (const [re, to] of SCHEDULING_EDITS) content = content.replace(re, to);
+  return { ...r, section: "dashboard", content };
+}
+
 /** Every article, ordered by section then Bubble's sort number. Wrapped in
     React's cache() so one render (layout + page + metadata) parses once. */
 export const getAllArticles = cache(loadArticles);
@@ -112,6 +146,7 @@ async function loadArticles(): Promise<DocArticle[]> {
   }
   const order = new Map(SECTIONS.map((s, i) => [s.key, i]));
   return raw
+    .map(applySiteEdits)
     .filter((r) => order.has(r.section as SectionKey))
     .map(toArticle)
     .sort(

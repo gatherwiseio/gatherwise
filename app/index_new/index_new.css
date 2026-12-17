@@ -2771,7 +2771,13 @@
 .gwv4 .gwv4-hero .gwv3-tabs button.is-on { color: var(--gw-color-on-inverse-heading); }
 .gwv4 .gwv4-hero .gwv3-tabs__ind { background: rgb(var(--gw-sand-75-rgb) / 0.14); box-shadow: none; }
 .gwv4 .gwv4-hero .gwv3-stage__shot { border-color: var(--gw-color-on-inverse-border); }
-.gwv4 header.gwv3-header.is-dark { border-bottom-color: transparent !important; }
+/* dark header over the dark hero: no rule, and a 1px shadow in the header's
+   own colour so phones can't show a light hairline where the header's
+   fractional height (the logo is 21.83px tall) meets the hero */
+.gwv4 header.gwv3-header.is-dark {
+  border-bottom-color: transparent !important;
+  box-shadow: 0 1px 0 var(--gw-color-surface-inverse) !important;
+}
 @media (max-width: 520px) {
   .gwv4 .gwv4-hero .gwv3-hero__form input { border-color: transparent !important; }
 }
