@@ -33,7 +33,6 @@ import SalesStory from "./SalesStory";
 import TestimonialSpotlight from "./TestimonialSpotlight";
 import TrialForms from "./TrialForms";
 import CurrentYear from "./CurrentYear";
-import FeaturesLink from "./FeaturesLink";
 import SupportDialog from "./SupportDialog";
 
 // The homepage. Each section is a reusable component from
@@ -98,7 +97,6 @@ export default function IndexNewPage() {
       <HeroTrialEnhancer />
       <TrialForms />
       <CurrentYear />
-      <FeaturesLink />
       <SupportDialog fontClass={`${playfair.variable} ${dmSans.variable}`} />
       <HeroLoopTabs />
       <HeroFloorPlan />

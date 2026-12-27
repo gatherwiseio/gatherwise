@@ -24,7 +24,6 @@ const signup = (label: string): Link => ({ label, href: SIGNUP });
 export const header = {
   logo: { src: LOGO, alt: "Gatherwise", href: "#main" },
   links: [
-    { label: "Features", href: "#product", features: true },
     { label: "Pricing", href: "#pricing" },
     { label: "Compare", href: "/compare" },
     demo("Book Demo"),
